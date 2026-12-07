@@ -1,6 +1,18 @@
 {
   "recentFiles": [
     {
+      "basename": "AI agent 專案怎麼驗收？成功率、轉專人處理與交接標準",
+      "path": "raw/notes/AI/AI agent 專案怎麼驗收？成功率、轉專人處理與交接標準.md"
+    },
+    {
+      "basename": "Skill 實戰教學，從製作到維護的完整指南",
+      "path": "raw/notes/AI/Skill 實戰教學，從製作到維護的完整指南.md"
+    },
+    {
+      "basename": "第二堂：IAM 身份與權限管理 (923上課)",
+      "path": "raw/notes/AWS/第二堂：IAM 身份與權限管理 (923上課).md"
+    },
+    {
       "basename": "第一堂：AWS 入門與帳戶管理 (918上課)",
       "path": "raw/notes/AWS/第一堂：AWS 入門與帳戶管理 (918上課).md"
     },
@@ -67,10 +79,6 @@
     {
       "basename": "從入門到被開除 90% 的前端工程師都寫錯的 SSR",
       "path": "raw/notes/Nuxt/從入門到被開除 90% 的前端工程師都寫錯的 SSR.md"
-    },
-    {
-      "basename": "Skill 實戰教學，從製作到維護的完整指南",
-      "path": "raw/notes/AI/Skill 實戰教學，從製作到維護的完整指南.md"
     },
     {
       "basename": "overview",
