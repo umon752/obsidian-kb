@@ -1,36 +1,48 @@
 {
   "recentFiles": [
     {
-      "basename": "AI agent 專案怎麼驗收？成功率、轉專人處理與交接標準",
-      "path": "raw/notes/AI/AI agent 專案怎麼驗收？成功率、轉專人處理與交接標準.md"
+      "basename": "前後端同網域時 server 路由與後端 API 撞名",
+      "path": "raw/Nuxt/前後端同網域時 server 路由與後端 API 撞名.md"
     },
     {
-      "basename": "Skill 實戰教學，從製作到維護的完整指南",
-      "path": "raw/notes/AI/Skill 實戰教學，從製作到維護的完整指南.md"
+      "basename": "debug",
+      "path": "raw/Nuxt/debug.md"
     },
     {
-      "basename": "第二堂：IAM 身份與權限管理 (923上課)",
-      "path": "raw/notes/AWS/第二堂：IAM 身份與權限管理 (923上課).md"
+      "basename": "PWA",
+      "path": "raw/Nuxt/PWA.md"
     },
     {
-      "basename": "第一堂：AWS 入門與帳戶管理 (918上課)",
-      "path": "raw/notes/AWS/第一堂：AWS 入門與帳戶管理 (918上課).md"
+      "basename": "zhuan-zhi",
+      "path": "raw/SEO/zhuan-zhi.md"
     },
     {
-      "basename": "a2ui_a2a",
-      "path": "raw/AI SEO/a2ui_a2a.md"
+      "basename": "google-jie-gou-hua-zi-liao-biao-ji-schema",
+      "path": "raw/SEO/google-jie-gou-hua-zi-liao-biao-ji-schema.md"
     },
     {
-      "basename": "schema",
-      "path": "schema.md"
+      "basename": "chrome-dev-tools-mcp",
+      "path": "raw/AI/chrome-dev-tools-mcp.md"
     },
     {
-      "basename": "impeccable-quick-guide",
-      "path": "raw/AI/impeccable-quick-guide.md"
+      "basename": "figma-with-mcp",
+      "path": "raw/AI/figma-with-mcp.md"
     },
     {
-      "basename": "AI",
-      "path": "raw/快捷鍵集/AI.md"
+      "basename": "cursor-memory-bank",
+      "path": "raw/AI/cursor-memory-bank.md"
+    },
+    {
+      "basename": "Codex 常用",
+      "path": "raw/AI/Codex/Codex 常用.md"
+    },
+    {
+      "basename": "Where teams and agents work together",
+      "path": "Clippings/Where teams and agents work together.md"
+    },
+    {
+      "basename": "管理工具軟體",
+      "path": "raw/安裝/管理工具軟體.md"
     },
     {
       "basename": "實現",
@@ -41,16 +53,12 @@
       "path": "wiki/notes/TS/六角學院 ＆ TypeScript 實戰課 - 打造工程師型別思維.md"
     },
     {
+      "basename": "schema",
+      "path": "schema.md"
+    },
+    {
       "basename": "README",
       "path": "README.md"
-    },
-    {
-      "basename": "debug",
-      "path": "raw/Nuxt/debug.md"
-    },
-    {
-      "basename": "Codex 常用",
-      "path": "raw/AI/Codex/Codex 常用.md"
     },
     {
       "basename": "JSON-LD（JavaScript Object Notation for Linked Data）",
@@ -61,8 +69,8 @@
       "path": "raw/Nuxt/robots-and-canonical.md"
     },
     {
-      "basename": "PWA",
-      "path": "raw/Nuxt/PWA.md"
+      "basename": "Agentic_Browsing_與_llms.txt_重點整理",
+      "path": "raw/GEO/Agentic_Browsing_與_llms.txt_重點整理.md"
     },
     {
       "basename": "深潛 Vue 3 響應式系統：解析依賴追蹤與效能設計",
@@ -79,6 +87,10 @@
     {
       "basename": "從入門到被開除 90% 的前端工程師都寫錯的 SSR",
       "path": "raw/notes/Nuxt/從入門到被開除 90% 的前端工程師都寫錯的 SSR.md"
+    },
+    {
+      "basename": "Skill 實戰教學，從製作到維護的完整指南",
+      "path": "raw/notes/AI/Skill 實戰教學，從製作到維護的完整指南.md"
     },
     {
       "basename": "overview",
@@ -111,6 +123,30 @@
     {
       "basename": "CLAUDE",
       "path": "CLAUDE.md"
+    },
+    {
+      "basename": "AI agent 專案怎麼驗收？成功率、轉專人處理與交接標準",
+      "path": "raw/notes/AI/AI agent 專案怎麼驗收？成功率、轉專人處理與交接標準.md"
+    },
+    {
+      "basename": "第二堂：IAM 身份與權限管理 (923上課)",
+      "path": "raw/notes/AWS/第二堂：IAM 身份與權限管理 (923上課).md"
+    },
+    {
+      "basename": "第一堂：AWS 入門與帳戶管理 (918上課)",
+      "path": "raw/notes/AWS/第一堂：AWS 入門與帳戶管理 (918上課).md"
+    },
+    {
+      "basename": "a2ui_a2a",
+      "path": "raw/AI SEO/a2ui_a2a.md"
+    },
+    {
+      "basename": "impeccable-quick-guide",
+      "path": "raw/AI/impeccable-quick-guide.md"
+    },
+    {
+      "basename": "AI",
+      "path": "raw/快捷鍵集/AI.md"
     }
   ],
   "omittedPaths": [],
