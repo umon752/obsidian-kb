@@ -1,48 +1,60 @@
 {
   "recentFiles": [
     {
-      "basename": "前後端同網域時 server 路由與後端 API 撞名",
-      "path": "raw/Nuxt/前後端同網域時 server 路由與後端 API 撞名.md"
+      "basename": "hook",
+      "path": "raw/React/hook.md"
     },
     {
-      "basename": "debug",
-      "path": "raw/Nuxt/debug.md"
+      "basename": "normal",
+      "path": "raw/快捷鍵集/normal.md"
     },
     {
-      "basename": "PWA",
-      "path": "raw/Nuxt/PWA.md"
-    },
-    {
-      "basename": "zhuan-zhi",
-      "path": "raw/SEO/zhuan-zhi.md"
+      "basename": "linux-commands",
+      "path": "raw/AWS/linux-commands.md"
     },
     {
       "basename": "google-jie-gou-hua-zi-liao-biao-ji-schema",
       "path": "raw/SEO/google-jie-gou-hua-zi-liao-biao-ji-schema.md"
     },
     {
-      "basename": "chrome-dev-tools-mcp",
-      "path": "raw/AI/chrome-dev-tools-mcp.md"
+      "basename": "JSON-LD（JavaScript Object Notation for Linked Data）",
+      "path": "raw/SEO/JSON-LD（JavaScript Object Notation for Linked Data）.md"
     },
     {
-      "basename": "figma-with-mcp",
-      "path": "raw/AI/figma-with-mcp.md"
+      "basename": "zhong-fu-wang-zhi-duplicate-urls",
+      "path": "raw/SEO/zhong-fu-wang-zhi-duplicate-urls.md"
     },
     {
-      "basename": "cursor-memory-bank",
-      "path": "raw/AI/cursor-memory-bank.md"
+      "basename": "zhuan-zhi",
+      "path": "raw/SEO/zhuan-zhi.md"
     },
     {
-      "basename": "Codex 常用",
-      "path": "raw/AI/Codex/Codex 常用.md"
+      "basename": "VS Code",
+      "path": "raw/安裝/VS Code.md"
     },
     {
-      "basename": "Where teams and agents work together",
-      "path": "Clippings/Where teams and agents work together.md"
+      "basename": "AI 安全設定檔",
+      "path": "raw/安裝/AI 安全設定檔.md"
     },
     {
-      "basename": "管理工具軟體",
-      "path": "raw/安裝/管理工具軟體.md"
+      "basename": "Other",
+      "path": "raw/文件/Other.md"
+    },
+    {
+      "basename": "inert",
+      "path": "raw/HTML/inert.md"
+    },
+    {
+      "basename": "selectedcontent",
+      "path": "raw/HTML/selectedcontent.md"
+    },
+    {
+      "basename": "Agentic_Browsing_與_llms.txt_重點整理",
+      "path": "raw/GEO/Agentic_Browsing_與_llms.txt_重點整理.md"
+    },
+    {
+      "basename": "ga",
+      "path": "raw/SEO/ga.md"
     },
     {
       "basename": "實現",
@@ -61,16 +73,20 @@
       "path": "README.md"
     },
     {
-      "basename": "JSON-LD（JavaScript Object Notation for Linked Data）",
-      "path": "raw/SEO/JSON-LD（JavaScript Object Notation for Linked Data）.md"
+      "basename": "debug",
+      "path": "raw/Nuxt/debug.md"
+    },
+    {
+      "basename": "Codex 常用",
+      "path": "raw/AI/Codex/Codex 常用.md"
     },
     {
       "basename": "robots-and-canonical",
       "path": "raw/Nuxt/robots-and-canonical.md"
     },
     {
-      "basename": "Agentic_Browsing_與_llms.txt_重點整理",
-      "path": "raw/GEO/Agentic_Browsing_與_llms.txt_重點整理.md"
+      "basename": "PWA",
+      "path": "raw/Nuxt/PWA.md"
     },
     {
       "basename": "深潛 Vue 3 響應式系統：解析依賴追蹤與效能設計",
@@ -79,10 +95,6 @@
     {
       "basename": "AGENTS",
       "path": "AGENTS.md"
-    },
-    {
-      "basename": "AI 安全設定檔",
-      "path": "raw/安裝/AI 安全設定檔.md"
     },
     {
       "basename": "從入門到被開除 90% 的前端工程師都寫錯的 SSR",
@@ -117,12 +129,32 @@
       "path": "raw/文件/自訂規範.md"
     },
     {
-      "basename": "Other",
-      "path": "raw/文件/Other.md"
-    },
-    {
       "basename": "CLAUDE",
       "path": "CLAUDE.md"
+    },
+    {
+      "basename": "前後端同網域時 server 路由與後端 API 撞名",
+      "path": "raw/Nuxt/前後端同網域時 server 路由與後端 API 撞名.md"
+    },
+    {
+      "basename": "chrome-dev-tools-mcp",
+      "path": "raw/AI/chrome-dev-tools-mcp.md"
+    },
+    {
+      "basename": "figma-with-mcp",
+      "path": "raw/AI/figma-with-mcp.md"
+    },
+    {
+      "basename": "cursor-memory-bank",
+      "path": "raw/AI/cursor-memory-bank.md"
+    },
+    {
+      "basename": "Where teams and agents work together",
+      "path": "Clippings/Where teams and agents work together.md"
+    },
+    {
+      "basename": "管理工具軟體",
+      "path": "raw/安裝/管理工具軟體.md"
     },
     {
       "basename": "AI agent 專案怎麼驗收？成功率、轉專人處理與交接標準",
