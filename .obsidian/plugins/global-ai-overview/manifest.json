@@ -1,0 +1,9 @@
+{
+  "id": "global-ai-overview",
+  "name": "Global AI Overview",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "為 wiki/guides/設定_Global_AI設定總覽.md 提供可搜尋、可篩選的儀表板檢視介面。",
+  "author": "local",
+  "isDesktopOnly": false
+}

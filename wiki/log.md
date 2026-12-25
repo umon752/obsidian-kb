@@ -84,3 +84,8 @@ _(紀錄從此開始)_
 - 更新來源路徑：[[sources/GEO_Agentic Browsing與llms.txt]]、[[sources/GEO_生成式引擎優化]]、[[sources/GEO_PageSpeed分數與AI引用]]（素材與附件搬移，內容相同）
 - 更新：[[wiki/index]]；略過 112 個未變更且已有對應來源頁的素材
 - 重點：整理代理介面與代理互通概念，並建立 Impeccable 操作指引；A2UI/A2A 的平台、安全與計費細節保留待驗證狀態
+
+## [2026-12-26] sync | ~/.agents → wiki/guides/設定_Global_AI設定總覽.md
+- 新增：[[guides/設定_Global_AI設定總覽]]
+- 更新：[[wiki/index]]、`schema.md`、`README.md`
+- 重點：建立 `~/.agents/scripts/sync_kb_overview.py` 萃取非機密清單與設定總覽，並掛入 `sync_after_git.py` 與 `AGENTS.md` 提醒

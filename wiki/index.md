@@ -204,6 +204,7 @@
 | [[guides/設定_Sitemap網站擁有權認證]] | Sitemap 部署與 Google 網站擁有權認證（FTP 操作） |
 | [[guides/CSS_文字外框技巧]] | CSS 純文字外框效果的幾種實作方式比較 |
 | [[guides/操作_Impeccable快速使用]] | Impeccable 產品文件、設計調整、檢討與驗收流程 |
+| [[guides/設定_Global_AI設定總覽]] | ~/.agents 共用 AI 設定、Skills、Rules、非機密 Config 與同步腳本總覽（自動同步） |
 
 ---
 

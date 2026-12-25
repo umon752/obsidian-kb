@@ -112,6 +112,7 @@ updated: "YYYY-MM-DD"
 - **建議**：每頁正文 ≤ 600 字（中文）
 - **上限**：正文 ≤ 1000 字；超過時**必須拆頁**
 - 計算範圍：不含 frontmatter、wikilink 列表、程式碼區塊
+- **豁免**：由腳本自動同步的清單總覽頁（如 `wiki/guides/設定_Global_AI設定總覽.md`）不受 1000 字拆頁限制
 
 ### 3.2 何時拆頁
 以下情況需拆分為多個獨立頁面：
@@ -482,6 +483,26 @@ updated: "YYYY-MM-DD"
    - 發現問題：N 項
    - 已修復：N 項（明細）
    ```
+
+### 5.7 Study（視覺化理解與蘇格拉底式複習）
+
+> 搭配全域 `~/.agents/skills/` 中的 **visual-knowledge** 與 **socratic-tutor** 使用，不需複製到專案 `.agents/skills/`。
+
+標準學習閉環：**`learning-notes` 整理 → `visual-knowledge` 看懂圖解 → `socratic-tutor` 診斷反問 → 狀態存回 `wiki/`**。
+
+1. **看懂原理（`visual-knowledge`）**：遇到難懂的概念或流程時，明確呼叫 `visual-knowledge` 產出可逐步操作的 HTML 圖解；由使用者決定是否按按鈕「收藏到知識庫」。
+2. **檢驗掌握（`socratic-tutor`）**：使用 `teach me` / `quiz me` / `drill me` 等指令啟動時，優先指定讀取 `wiki/`（必要時含 `raw/`）目標頁面作為出題與診斷範圍，避免泛泛考通識。
+3. **卡關回補**：同一觀念答錯 2–3 次或推理卡住時，再回到 `visual-knowledge` 補一張逐步圖解，不混在同一輪問答裡直接長篇講解。
+4. **狀態落盤與接續**：
+   - 結束時執行 `save state`，將 Skill Map 與常見誤區存至 `wiki/queries/學習狀態_<主題>.md`（`type: query`、`author: collaborative`）。
+   - 下次對話讀取該頁，使用 `resume from:` 接續間隔複習。
+   - 全程維持 `raw/` 唯讀；完成歸檔或更新時，視需要於 `wiki/log.md` 追加一筆紀錄：
+     ```
+     ## [YYYY-MM-DD] study | <主題>
+     - 參考頁面：...
+     - 學習狀態：wiki/queries/學習狀態_<主題>.md
+     - 重點：<目前熟練度或主要誤區>
+     ```
 
 ---
 

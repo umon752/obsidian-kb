@@ -72,6 +72,25 @@ Agent 會讀取 `.github/skills/learning-notes/references/template.md` 作為結
 | 已修改（有對應頁 + git 顯示有變更） | 列出來，等你確認是否重新產出 |
 | 未變更（有對應頁 + git 無變更）     | 直接略過                     |
 
+### 學習閉環：理解與複習
+
+搭配全域安裝的 `visual-knowledge` 與 `socratic-tutor`（不需放進專案 `.agents/skills/`），把筆記從「整理」推進到「看懂與掌握」（詳細規則見 [schema.md](schema.md) `5.7 Study`）：
+
+```mermaid
+flowchart LR
+    RAW["raw/ 素材"] --> LN["learning-notes\n提煉文字筆記"]
+    LN --> NOTES[("wiki/notes/")]
+    NOTES --> VK["visual-knowledge\n逐步圖解 HTML"]
+    VK --> ST["socratic-tutor\n診斷與反問"]
+    ST --> STATE[("wiki/queries/\n學習狀態_主題.md")]
+    STATE -.->|"resume from: 間隔複習"| ST
+    ST -.->|"答錯 2-3 次回補圖解"| VK
+```
+
+- **看懂原理**：遇到難懂觀念時，明確呼叫 `visual-knowledge` 產出可逐步操作的 HTML 圖解，自行決定是否收藏到知識庫。
+- **檢驗掌握**：用 `teach me` / `quiz me` / `drill me` 啟動 `socratic-tutor`，指定讀 `wiki/` 目標頁出題。
+- **狀態接續**：結束時用 `save state` 存至 `wiki/queries/學習狀態_<主題>.md`，下次用 `resume from:` 接著複習。
+
 ### 查詢知識庫
 
 直接問 Agent 問題，它會從 `wiki/` 找答案並附上來源連結。若想明確標示是查詢，可加上 `query` 前綴：
