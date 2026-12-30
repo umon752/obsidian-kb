@@ -11,3 +11,4 @@ node_modules/
 
 # Obsidian local workspace state
 .obsidian/workspace.json
+.obsidian/plugins/recent-files-obsidian/data.json
