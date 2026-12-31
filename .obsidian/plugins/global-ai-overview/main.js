@@ -1,9 +1,24 @@
 'use strict';
 
-const { ItemView, MarkdownView, Notice, Plugin, TFile } = require('obsidian');
+const { ItemView, MarkdownView, Menu, Notice, Platform, Plugin, TFile } = require('obsidian');
 
 const TARGET_PATH = 'wiki/guides/設定_Global_AI設定總覽.md';
 const VIEW_TYPE = 'global-ai-overview-view';
+
+// 健檢按鈕可選的 AI；args 是「啟動後直接送出第一句話並保持對話」的參數。
+const REVIEW_AGENTS = [
+  { name: 'Claude Code', command: 'claude', args: '' },
+  { name: 'Codex', command: 'codex', args: '' },
+  { name: 'Antigravity（agy）', command: 'agy', args: '-i ' },
+];
+const TERMINAL_VIEW = 'terminal:terminal';
+
+// 終端機啟動後執行的指令。Obsidian 重開時會還原終端機分頁並重跑同一段指令，
+// 所以用一次性的標記檔：刪得掉才啟動 AI，否則只開一般終端機。
+function reviewScript(agent, skill, ticket) {
+  const prompt = `健檢 ${skill}（依 ~/.agents/skills/storycode-skill-review/SKILL.md 的流程）`;
+  return `if rm '${ticket}' 2>/dev/null; then ${agent.command} ${agent.args}'${prompt}'; fi; exec /bin/zsh -il`;
+}
 
 function parseFrontmatter(content) {
   const meta = {};
@@ -321,6 +336,11 @@ class GlobalAiOverviewView extends ItemView {
         const foot = row.createDiv({ cls: 'gaio-skill-foot' });
         foot.createSpan({ text: `分類：${s.group}` });
         foot.createSpan({ text: `來源：${s.source}` });
+        if (this.plugin.canReview(s.name)) {
+          const review = foot.createEl('button', { cls: 'gaio-btn gaio-review', text: '健檢' });
+          review.setAttr('aria-label', `選擇 AI 健檢 ${s.name}`);
+          review.addEventListener('click', (event) => this.plugin.chooseReviewAgent(event, s.name));
+        }
       }
     };
 
@@ -460,6 +480,86 @@ module.exports = class GlobalAiOverviewPlugin extends Plugin {
 
   onunload() {
     this.app.workspace.detachLeavesOfType(VIEW_TYPE);
+  }
+
+  // 名稱會放進終端機指令，只接受 Skill 的命名格式。
+  canReview(skill) {
+    return Platform.isDesktopApp && Platform.isMacOS && /^[A-Za-z0-9][\w.-]*$/.test(skill);
+  }
+
+  chooseReviewAgent(event, skill) {
+    const menu = new Menu();
+    menu.setUseNativeMenu(false);
+    for (const agent of REVIEW_AGENTS) {
+      menu.addItem((item) =>
+        item
+          .setTitle(`用 ${agent.name} 健檢`)
+          .setIcon('terminal')
+          .onClick(() => this.startReview(agent, skill))
+      );
+    }
+    menu.showAtMouseEvent(event);
+  }
+
+  // 主畫面已有終端機時，在同一欄開新分頁，避免每次健檢都多切一欄。
+  reviewLeaf() {
+    const { workspace } = this.app;
+    const existing = workspace
+      .getLeavesOfType(TERMINAL_VIEW)
+      .filter((leaf) => leaf.getRoot() === workspace.rootSplit)
+      .pop();
+    if (!existing) return workspace.getLeaf('split', 'vertical');
+    workspace.setActiveLeaf(existing, { focus: false });
+    return workspace.getLeaf('tab');
+  }
+
+  async startReview(agent, skill) {
+    if (!this.app.plugins.enabledPlugins.has('terminal')) {
+      new Notice('請先啟用 Terminal 外掛');
+      return;
+    }
+    try {
+      const fs = require('fs');
+      const os = require('os');
+      const path = require('path');
+      const cwd = path.join(os.homedir(), '.agents');
+      if (!fs.existsSync(path.join(cwd, 'skills/storycode-skill-review/SKILL.md'))) {
+        new Notice('找不到 storycode-skill-review，請先更新 ~/.agents');
+        return;
+      }
+      const ticket = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'skill-review-')), 'run');
+      fs.writeFileSync(ticket, '');
+      const leaf = this.reviewLeaf();
+      await leaf.setViewState({
+        type: TERMINAL_VIEW,
+        active: true,
+        state: {
+          [TERMINAL_VIEW]: {
+            cwd,
+            focus: true,
+            serial: null,
+            profile: {
+              type: 'integrated',
+              name: `健檢 ${skill}`,
+              executable: '/bin/zsh',
+              args: ['-ilc', reviewScript(agent, skill, ticket)],
+              platforms: { darwin: true },
+              pythonExecutable: 'python3',
+              followTheme: true,
+              restoreHistory: false,
+              rightClickAction: 'copyPaste',
+              successExitCodes: ['0', 'SIGINT', 'SIGTERM'],
+              terminalOptions: { documentOverride: null },
+              useWin32Conhost: true,
+            },
+          },
+        },
+      });
+      this.app.workspace.revealLeaf(leaf);
+    } catch (error) {
+      console.error('開啟健檢終端機失敗', error);
+      new Notice(`無法開啟終端機：${error.message}`);
+    }
   }
 
   async activateDashboard() {
