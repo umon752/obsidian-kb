@@ -4,39 +4,36 @@
 
 ## Git Commit
 
-Commit message 格式：
+與全域規範 `~/.agents/docs/git-commit-guideline.md` 一致；全域規範更新時，以全域為準。
 
 ```text
-<type>: <imperative verb> <description>
+<type>: <繁體中文簡短說明>
 ```
-
-可用 type：
 
 | Type | 用途 |
 | --- | --- |
-| `feat` | 新功能 |
-| `fix` | 錯誤修正 |
-| `docs` | 僅文件變更 |
-| `style` | 格式調整，無邏輯變更 |
-| `refactor` | 不改變功能的程式重構 |
+| `feat` | 新增功能 |
+| `fix` | 修正錯誤 |
+| `docs` | 修改文件，包含新增或更新筆記 |
+| `style` | 修改格式或樣式，不影響程式邏輯 |
+| `refactor` | 重構程式碼，不新增功能或修正錯誤 |
 | `perf` | 效能改善 |
-| `test` | 新增或更新測試 |
-| `chore` | 依賴、工具或維護工作 |
-| `ci` | CI/CD 設定 |
-| `build` | 建置系統變更 |
-| `revert` | 還原先前 commit |
+| `test` | 新增或修改測試 |
+| `build` | 修改建置流程或依賴設定 |
+| `ci` | 修改 CI/CD 設定 |
+| `chore` | 其他維護工作 |
+| `revert` | 還原先前的 commit |
 
-Commit 規則：
-
-- 使用英文，整句小寫。
-- description 以祈使動詞開始，例如 `add`、`fix`、`update`、`remove`、`refactor`、`improve`、`move`、`rename`、`bump`。
-- colon 後保留一個空格。
-- 簡短且具體，不以標點符號結尾。
-- 不使用過去式或模糊描述。
+- `type` 使用小寫英文，不使用 scope；`:` 後空一格。
+- 說明使用繁體中文，約 25 字以內，結尾不加句號。
+- 直接描述這次變更，避免「更新檔案」這類模糊說明。
+- 一個 commit 只處理一個邏輯變更；涵蓋多個 `type` 時拆開。
+- body 選填，與 subject 空一行，寫「為什麼這樣改」，不逐條複述改了什麼。
+- AI 工具自動加上的 `Co-Authored-By` 保留不刪；人工 commit 不用補。
 
 ```text
-feat: add user authentication flow
-fix: resolve crash when submitting empty form
-docs: update readme with installation steps
-chore: bump eslint to v9
+feat: 設定總覽新增 Skill 健檢按鈕
+fix: 修正筆記連結失效
+docs: 新增 Turnstile 與 IP 次數限制筆記
+chore: 停止追蹤 recent-files 外掛紀錄
 ```
