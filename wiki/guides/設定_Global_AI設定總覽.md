@@ -5,29 +5,29 @@ tags: ["domain/ai", "topic/global-config", "status/stable"]
 summary: "整理 ~/.agents 共用 AI 設定、Skills、Rules、非機密 Config 與同步腳本總覽"
 sources: ["~/.agents/SETUP.md", "~/.agents/SKILLS.md", "~/.agents/DOCS.md"]
 created: "2026-12-26"
-updated: "2026-12-26"
-agents_commit: "8b3d8c5"
-agents_commit_date: "2026-12-26"
-skills_total: 76
-skills_shared: 74
-skills_claude_synced: 59
+updated: "2026-12-31"
+agents_commit: "0c024ca"
+agents_commit_date: "2026-12-31"
+skills_total: 78
+skills_shared: 76
+skills_claude_synced: 61
 skills_codex_only: 2
 ---
 
 # Global AI 設定總覽
 
-> 自動從 `~/.agents/` 同步產生（來源 commit：`8b3d8c5`／`2026-12-26`）。此頁為給人查閱的清單總覽，豁免 `schema.md` 單頁 1000 字拆頁限制。
+> 自動從 `~/.agents/` 同步產生（來源 commit：`0c024ca`／`2026-12-31`）。此頁為給人查閱的清單總覽，豁免 `schema.md` 單頁 1000 字拆頁限制。
 > 要手動重新同步，執行：`python3 ~/.agents/scripts/sync_kb_overview.py`
 
 ## 總覽統計
 
 | 項目 | 數量 | 說明 |
 | --- | ---: | --- |
-| Skills 總數 | 76 | 共用 74 個、Codex 專用 2 個 |
-| Claude 白名單同步 | 59 | 依 `claude-skills.json` 連結至 `~/.claude/skills/` |
+| Skills 總數 | 78 | 共用 76 個、Codex 專用 2 個 |
+| Claude 白名單同步 | 61 | 依 `claude-skills.json` 連結至 `~/.claude/skills/` |
 | 共用文件 (`docs/`) | 6 | 登錄於 `~/.agents/DOCS.md` |
 | Codex Profiles / Rules | 3 / 1 | 位於 `codex/profiles/` 與 `codex/rules/` |
-| Claude Hooks / Mods / Rules | 2 / 1 / 1 | 位於 `claude/` |
+| Claude Hooks / Mods / Rules | 2 / 3 / 1 | 位於 `claude/` |
 | Herdr 範本 | 2 | 位於 `herdr/templates/` |
 
 ## 整體架構與同步機制
@@ -56,7 +56,7 @@ skills_codex_only: 2
 | --- | --- |
 | Claude Rules | `context7.md` |
 | Claude Hooks | `check-commit-msg.py`, `check-skill-files.py` |
-| Claude Mods | `skill-sync-guard` |
+| Claude Mods | `handoff-button`, `skill-sync-guard`, `usage-band` |
 | Codex Rules | `00-team-baseline.rules` |
 | Codex Profiles | `edit-with-network.config.toml`, `edit.config.toml`, `image-creator.config.toml` |
 | Herdr Templates | `image-creator-gemini.md`, `image-creator.md` |
@@ -109,6 +109,8 @@ skills_codex_only: 2
 | `storycode-article-publish` | 本機自訂工具 Skills | 共用 | 是 | 本機自訂 | 讀取 storycode-article 產出的 `article.json` 與圖片，以 Playwright 將文章以停用狀態上稿到官網後台。 |
 | `storycode-listing-prep` | 本機自訂工具 Skills | 共用 | 是 | 本機自訂 | 把客戶零散資料整理成上架資料填寫表欄位、`listing.json` 與依編號命名的圖片資料夾，並列出待補清單；欄位與資料夾由各專案的 `listing.config.json` 設定。 |
 | `storycode-listing-publish` | 本機自訂工具 Skills | 共用 | 是 | 本機自訂 | 讀取 storycode-listing-prep 產出的 `listing.json` 與圖片，以 Playwright 將商品以停用狀態上架到 STORYCODE CMS 後台。 |
+| `storycode-diff-verify` | 本機自訂工具 Skills | 共用 | 是 | 本機自訂 | 針對未 commit 工作區、分支或單筆 commit 執行純 Diff 範圍審計、反例防假通過檢查與乾淨 Context／跨模型獨立雙軸 Review。 |
+| `storycode-tech-inventory` | 本機自訂工具 Skills | 共用 | 是 | 本機自訂 | 專案完成後逐頁盤點功能、實作方式與程式碼位置，整理機制速查表（含未使用項目）與常見問答，產出 HTML 與 Markdown。 |
 | `find-docs` | 來源未記錄 | 共用 | 是 | 原始來源尚未確認 | 使用 Context7 CLI 查詢程式庫、框架、SDK、API、CLI 與雲端服務的最新文件。 |
 | `scrollytelling` | 來源未記錄 | 共用 | 是 | 原始來源尚未確認 | 規劃與實作捲動敘事、固定區塊、漸進揭露及捲動連動動畫。 |
 | `homepage-proposal-evolve` | 本機自訂首頁提案 Skills | 共用 | 是 | 本機自訂 | 以既有網站為品牌基準，規劃並製作新版首頁提案。 |
