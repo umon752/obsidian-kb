@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/javascript", "topic/prototype", "topic/object", "status/draft"]
 summary: "整理 JavaScript prototype chain、Object 方法、建構子、class 與 Proxy 的物件模型"
-sources: ["raw/JS/yuan-xing-prototype.md"]
+sources: ["raw/js/原型-prototype.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

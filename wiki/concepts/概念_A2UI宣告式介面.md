@@ -3,7 +3,7 @@ type: concept
 author: ai
 tags: ["domain/ai", "topic/a2ui", "status/draft"]
 summary: "A2UI 以宣告式資料描述代理生成的介面，由客戶端 renderer 決定實際元件呈現與樣式"
-sources: ["raw/AI SEO/a2ui_a2a.md"]
+sources: ["raw/ai/ui/a2ui-a2a.md"]
 created: "2026-09-28"
 updated: "2026-09-28"
 ---

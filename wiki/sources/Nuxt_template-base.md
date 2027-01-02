@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/nuxt", "topic/typescript", "topic/tailwindcss", "status/draft"]
 summary: "整理 Nuxt 專案模板的工具鏈、目錄分工、SEO 與 runtimeConfig 基礎設定。"
-sources: ["raw/Nuxt/template/01 Nuxt template base.md"]
+sources: ["raw/nuxt/template/01-nuxt-template-base.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/grid", "status/draft"]
 summary: "CSS Grid 參考資料，以及以 Grid 實作 accordion 與 tab 互動版型的延伸方向"
-sources: ["raw/CSS/grid.md"]
+sources: ["raw/css/grid.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

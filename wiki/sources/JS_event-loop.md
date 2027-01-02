@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/javascript", "topic/event-loop", "topic/async", "status/draft"]
 summary: "說明瀏覽器事件循環的 Call Stack、Heap、Macro Task、Micro Task 與阻塞概念"
-sources: ["raw/JS/liu-lan-qi-zhong-de-shi-jian-xun-huan-event-loop.md"]
+sources: ["raw/js/瀏覽器中的事件循環-event-loop.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

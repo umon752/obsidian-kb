@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/react", "topic/jsx", "topic/virtual-dom", "status/draft"]
 summary: "說明 JSX 是 JavaScript 語法糖，以及 React 透過 Virtual DOM diff 更新實際畫面"
-sources: ["raw/React/jsx-javascript-xml.md"]
+sources: ["raw/react/jsx-javascript-xml.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/attr", "status/draft"]
 summary: "CSS attr() 函式參考資料索引，供從 HTML attribute 讀取值的樣式需求查閱"
-sources: ["raw/CSS/attr.md"]
+sources: ["raw/css/attr.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

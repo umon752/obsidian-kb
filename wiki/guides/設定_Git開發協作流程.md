@@ -3,7 +3,7 @@ type: guide
 author: ai
 tags: ["domain/devtools", "topic/git", "topic/協作流程", "status/draft"]
 summary: "團隊 Git 開發協作流程 SOP：新案建立、分支管理、進後端前後作業步驟"
-sources: ["raw/文件/Git 開發協作流程/Git 開發協作流程.md"]
+sources: ["raw/規範/git-開發協作流程/git-開發協作流程.md"]
 created: "2026-05-02"
 updated: "2026-05-02"
 ---

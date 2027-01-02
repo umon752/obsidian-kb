@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/responsive", "status/draft"]
 summary: "以 min()、max()、clamp() 建立 CSS 尺寸上下限與流動式響應排版"
-sources: ["raw/CSS/min-max-clamp.md"]
+sources: ["raw/css/min-max-clamp.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

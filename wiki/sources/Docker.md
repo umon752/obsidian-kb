@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/devops", "topic/docker", "topic/container", "status/draft"]
 summary: "整理 Docker Image、Container、Dockerfile 指令、Registry、Network 與 Compose 基本觀念"
-sources: ["raw/Docker/docker.md"]
+sources: ["raw/devops/docker.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

@@ -3,7 +3,7 @@ type: guide
 author: collaborative
 tags: ["domain/devtools", "domain/browser", "topic/chrome", "status/draft"]
 summary: "個人常用 Chrome 擴充套件清單與用途說明，涵蓋追蹤標籤檢查、重新導向偵測與前端開發工具"
-sources: ["raw/Chrome 擴充 2cab9bff19ce80f6ba4be0d4c7cdfb96.md"]
+sources: ["raw/安裝/本機開發工具清單.md"]
 created: "2026-05-01"
 updated: "2026-05-01"
 ---
@@ -34,4 +34,4 @@ updated: "2026-05-01"
 - ColorZilla（取色工具）已停用
 
 ## 相關頁面
-- [[sources/Chrome擴充]]
+- [[sources/安裝_本機開發工具清單]]

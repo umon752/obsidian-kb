@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/javascript", "topic/algorithm", "topic/complexity", "status/draft"]
 summary: "整理 Big O、空間複雜度、迴圈選擇與以 Map 快取計算結果的基本演算法觀念"
-sources: ["raw/JS/yan-suan-fa-algorithm.md"]
+sources: ["raw/js/演算法-algorithm.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

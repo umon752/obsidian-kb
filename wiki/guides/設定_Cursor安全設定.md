@@ -3,7 +3,7 @@ type: guide
 author: collaborative
 tags: ["domain/ai", "topic/cursor", "topic/安全設定", "status/draft"]
 summary: "Cursor 安全設定步驟：開啟 Privacy Mode、設定 security.mdc 規則與 .cursorignore 排除敏感檔案"
-sources: ["raw/AI 安全設定檔 334b9bff19ce80928529f7e31d9e2567.md"]
+sources: ["raw/安裝/ai-安全設定檔.md"]
 created: "2026-05-01"
 updated: "2026-05-01"
 ---

@@ -3,7 +3,7 @@ type: note
 author: ai
 tags: ["nuxt/realtime", "websocket/connection-governance", "browser/broadcast-channel", "data/consistency", "status/draft"]
 summary: "以連線所有權、跨分頁協調與錯峰更新降低即時系統的 Socket、API 與渲染成本。"
-sources: ["raw/notes/Nuxt/Socket 即時資料治理.md"]
+sources: ["raw/00-study-sources/nuxt/socket-即時資料治理.pdf"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

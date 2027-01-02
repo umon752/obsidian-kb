@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/ai", "topic/a2ui", "topic/a2a", "status/draft"]
 summary: "彙整素材對 A2UI 介面資料流、A2A 代理通訊、商務場景與跨平台策略的說明"
-sources: ["raw/AI SEO/a2ui_a2a.md"]
+sources: ["raw/ai/ui/a2ui-a2a.md"]
 created: "2026-09-28"
 updated: "2026-09-28"
 ---
@@ -24,4 +24,4 @@ updated: "2026-09-28"
 ## 關聯頁面
 - [[concepts/概念_A2UI宣告式介面]]
 - [[concepts/概念_A2A代理互通]]
-- [[sources/MCP模型上下文協定]]
+- [[sources/AI_MCP概念與工具整合]]

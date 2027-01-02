@@ -3,7 +3,7 @@ type: concept
 author: collaborative
 tags: ["domain/nuxt", "topic/資料獲取", "topic/ssr", "status/draft"]
 summary: "$fetch、useFetch、useAsyncData 三種 Nuxt3 資料獲取方式的比較與選用決策表"
-sources: ["raw/notes/Nuxt/Nuxt3 高效入門全攻略.pdf"]
+sources: ["raw/00-study-sources/nuxt/nuxt3-高效入門全攻略.pdf"]
 created: "2026-05-10"
 updated: "2026-05-10"
 ---

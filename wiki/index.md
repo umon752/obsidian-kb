@@ -48,15 +48,12 @@
 | 頁面 | 來源類型 | 摘要 |
 |------|----------|------|
 | [[sources/AI安全設定檔]] | guide | Claude Code 與 Cursor 安全設定檔位置與規則 |
-| [[sources/Chrome擴充]] | guide | 個人常用 Chrome 擴充套件清單 |
-| [[sources/Git設定]] | guide | .gitconfig alias 與使用者資訊 |
+| [[sources/安裝_本機開發工具清單]] | guide | Chrome 擴充、Git 設定與本機管理工具清單 |
 | [[sources/VSCode設定]] | guide | VS Code Settings、Extensions、MCP 與 Snippets |
-| [[sources/管理工具軟體]] | guide | macOS/Windows 套件管理工具對照 |
-| [[sources/快捷鍵_AI工具]] | reference | AI 工具快捷鍵整理（Claude Code、Cursor） |
+| [[sources/快捷鍵_AI工具]] | reference | Copilot CLI / Claude Code 指令對照與 Codex 升級指令 |
 | [[sources/快捷鍵_Figma]] | reference | Figma 常用快捷鍵與操作技巧 |
 | [[sources/快捷鍵_VSCode]] | reference | VS Code 快捷鍵整理 |
-| [[sources/快捷鍵_終端機]] | reference | macOS 終端機快捷鍵與指令 |
-| [[sources/快捷鍵_一般]] | reference | 跨平台通用快捷鍵整理 |
+| [[sources/快捷鍵_終端機]] | reference | 終端機與通用純文字貼上快捷鍵整理 |
 | [[sources/CSS文字外框]] | snippet | CSS 純文字外框效果技巧 |
 | [[sources/CodingStyleGuide]] | standard | 前端 Coding Style 規範（HTML/CSS/JS） |
 | [[sources/Git開發協作流程]] | guide | 團隊 Git 分支策略與開發協作 SOP |
@@ -70,17 +67,14 @@
 | [[sources/CSS語法]] | reference | CSS 語法備忘錄 |
 | [[sources/LaravelBlade語法]] | reference | Laravel Blade 模板語法整理 |
 | [[sources/PHP語法]] | reference | PHP 語法備忘錄 |
-| [[sources/字符]] | reference | 常用特殊字符對照表 |
+| [[sources/HTML_屬性與常用字元]] | reference | HTML `inert`、`selectedcontent` 與全形空白字元 |
 
 ### 2026-08-13 批次匯入
 
 | 頁面 | 來源類型 | 摘要 |
 |------|----------|------|
-| [[sources/Codex常用]] | guide | Codex 常用指令與工作流程 |
-| [[sources/ChromeDevToolsMCP]] | reference | Chrome DevTools MCP 與瀏覽器除錯整合 |
 | [[sources/Cursor Memory Bank]] | guide | Cursor Memory Bank 的上下文記憶與專案規範 |
-| [[sources/Figma MCP]] | guide | Figma MCP 的設計稿與程式碼協作方式 |
-| [[sources/MCP模型上下文協定]] | reference | MCP 的工具、資源與模型上下文協定概念 |
+| [[sources/AI_MCP概念與工具整合]] | reference | MCP 協定架構、設定範例與 Figma / Chrome DevTools MCP |
 | [[sources/CSS_attr]] | reference | CSS `attr()` 讀取 HTML 屬性值 |
 | [[sources/CSS_backdrop]] | reference | CSS backdrop filter 與背景效果 |
 | [[sources/CSS_border-image]] | reference | CSS border-image 邊框圖片設定 |
@@ -90,24 +84,18 @@
 | [[sources/CSS_display]] | reference | CSS display 顯示模式與版面行為 |
 | [[sources/CSS_grid]] | reference | CSS Grid 網格版面配置 |
 | [[sources/CSS_has]] | reference | CSS `:has()` 父層條件選擇器 |
-| [[sources/CSS_hyphens]] | reference | CSS hyphens 文字斷字控制 |
+| [[sources/CSS_文字換行與斷字]] | reference | CSS `white-space`、`word-break`、`hyphens`、`overflow-wrap`、`text-wrap` |
 | [[sources/CSS_inset]] | reference | CSS inset 簡寫定位屬性 |
 | [[sources/CSS_min-max-clamp]] | reference | CSS min、max、clamp 響應式尺寸 |
 | [[sources/CSS_oklch]] | reference | CSS oklch 色彩函數 |
 | [[sources/CSS_overflow-behavior]] | reference | CSS overflow 行為與捲動控制 |
-| [[sources/CSS_overflow-wrap]] | reference | CSS overflow-wrap 長字串換行 |
 | [[sources/CSS_resize]] | reference | CSS resize 可調整尺寸控制 |
 | [[sources/CSS_scroll-snap]] | reference | CSS scroll snap 捲動吸附 |
-| [[sources/CSS_text-wrap]] | reference | CSS text-wrap 文字換行策略 |
 | [[sources/CSS_transition-behavior]] | reference | CSS transition-behavior 離散屬性轉場 |
-| [[sources/CSS_white-space]] | reference | CSS white-space 空白與換行行為 |
-| [[sources/CSS_word-break]] | reference | CSS word-break 斷字規則 |
 | [[sources/Docker]] | guide | Docker 容器、映像與常用工作流程 |
 | [[sources/GEO_Agentic Browsing與llms.txt]] | reference | Agentic browsing 與 `llms.txt` 的 GEO 應用 |
 | [[sources/GEO_生成式引擎優化]] | reference | 生成式引擎優化與 AI 可引用內容 |
 | [[sources/GEO_PageSpeed分數與AI引用]] | reference | PageSpeed 指標與 AI 引用的關聯 |
-| [[sources/HTML_inert]] | reference | HTML `inert` 停用互動與 focus |
-| [[sources/HTML_selectedcontent]] | reference | HTML selectedcontent 與原生 select 客製化 |
 | [[sources/JS_ajax]] | reference | AJAX 非同步請求與資料更新 |
 | [[sources/JS_variable-naming]] | standard | JavaScript 變數命名原則 |
 | [[sources/JS_encapsulation]] | concept | JavaScript 封裝與模組邊界 |
@@ -133,7 +121,6 @@
 | [[sources/Nuxt_robots-and-canonical]] | guide | Nuxt robots 與 canonical 的配置分工 |
 | [[sources/Nuxt_template-base]] | guide | Nuxt 模板工具鏈與目錄基礎設定 |
 | [[sources/Nuxt_template-header]] | guide | 後端選單驅動 Nuxt Header 的實作模式 |
-| [[sources/React_dispatch]] | reference | React dispatch 與狀態更新流程 |
 | [[sources/React_hook]] | concept | React Hooks 使用規則與設計 |
 | [[sources/React_JSX]] | reference | React JSX 語法與轉譯概念 |
 | [[sources/React_component]] | concept | React component 拆分與組合 |
@@ -144,21 +131,17 @@
 | [[sources/React_useId]] | reference | React `useId` 唯一識別值 |
 | [[sources/React_useImperativeHandle]] | reference | React `useImperativeHandle` 命令式介面 |
 | [[sources/React_memo-hooks-performance]] | guide | React memo、Hooks 與效能優化 |
-| [[sources/React_useReducer]] | reference | React `useReducer` 複雜狀態管理 |
+| [[sources/React_useReducer]] | reference | React `useReducer` 與 `dispatch` 狀態管理 |
 | [[sources/React_useRef]] | reference | React `useRef` 保存值與 DOM 參照 |
 | [[sources/React_useState]] | reference | React `useState` 基礎狀態管理 |
-| [[sources/SEO_JSON-LD]] | reference | JSON-LD 與 Schema.org 結構化資料 |
+| [[sources/SEO_結構化資料與JSON-LD]] | reference | Google Schema 標記、JSON-LD 與 Nuxt `useSchemaOrg` |
 | [[sources/SEO_GA]] | guide | Data Layer、GTM、GA4 與報表資料流 |
-| [[sources/SEO_Schema]] | reference | Google 結構化資料與 Schema.org 參考 |
 | [[sources/SEO_duplicate-urls]] | guide | 重複網址與 canonical 收錄策略 |
 | [[sources/SEO_redirect]] | guide | HTTP 狀態碼與 redirect 選擇 |
 | [[sources/TS_from-JS-to-TS]] | guide | JavaScript 遷移 TypeScript 的方法 |
 | [[sources/TS_packages]] | reference | TypeScript 套件與型別宣告 |
-| [[sources/TS_config]] | guide | `tsconfig` 專案編譯與檢查設定 |
+| [[sources/TS_設定與型別宣告技巧]] | guide | `tsconfig` 設定、`allowJs`、`@types/node` 與全域型別宣告 |
 | [[sources/TS_Zod]] | reference | Zod schema 與 TypeScript 驗證 |
-| [[sources/TS_import-JS]] | guide | TypeScript 專案匯入 JavaScript |
-| [[sources/TS_global-types]] | reference | TypeScript global types 宣告 |
-| [[sources/TS_Node-types]] | reference | Node.js 型別與 TypeScript |
 | [[sources/TS_basics]] | reference | TypeScript 基礎型別與型別系統 |
 | [[sources/Note_Skill實戰教學]] | note | Skill 設計、漸進揭露與評估導向維護 |
 | [[sources/Note_Nuxt3高效入門全攻略]] | note | Nuxt 3 目錄、SSR、資料獲取與部署 |
@@ -185,6 +168,23 @@
 |------|----------|------|
 | [[sources/A2UI_A2A技術指南]] | reference | A2UI 介面資料流、A2A 代理通訊與跨平台策略；平台細節待查證 |
 | [[sources/Impeccable快速使用指南]] | guide | Impeccable 指令工作流程與 UI 設計檢查方式 |
+
+### 2027-01-02 本次匯入
+
+| 頁面 | 來源類型 | 摘要 |
+|------|----------|------|
+| [[sources/AI_GitLabCI與DeepEval評測]] | guide | GitLab CI、DeepEval 與 LLM Judge 的 AI 回歸評測分工與導入判斷 |
+| [[sources/AI_OpenSpec指令快速使用]] | reference | OpenSpec 六階段規格驅動流程與 Claude Code／Codex 指令對照 |
+| [[sources/AI_LaurenTan三個核心Skill]] | concept | 從 60 個技能精簡為原則、目標與前置驗收 3 個核心 Skill 思維 |
+| [[sources/AI_pstack精選Skills使用指南]] | guide | cursor/plugins（pstack）4 個手動觸發 Skills 的用法與日常搭配 |
+| [[sources/AI_IntelligentUI前端實作]] | concept | Intelligent UI 與 A2UI／MCP Apps／OpenAI Apps SDK 前端實作路線 |
+| [[sources/AI_XERJ程式碼搜尋]] | reference | XERJ 本機優先程式碼搜尋與 MCP 整合、Token 評估與安全邊界 |
+| [[sources/App_Android自動化測試工具指南]] | guide | Android 四類自動化測試工具推薦順序與前端工具對照 |
+| [[sources/Nuxt_前後端同網域路由撞名]] | guide | 同網域部署時 Nuxt `server/api` 與後端 `/api` 撞名解法與預防測試 |
+| [[sources/資安_CloudflareTurnstile防機器人驗證]] | guide | Cloudflare Turnstile 前後端驗證流程、雙金鑰邊界、CSP 與 token 順序 |
+| [[sources/資安_X-Forwarded-For與IP次數限制]] | guide | 代理與 BFF 架構下 `X-Forwarded-For` 取真實 IP 與可信來源防偽造 |
+| [[sources/Starter_Android設計藍圖]] | guide | Android Starter 全貌設計藍圖（技術棧、Variants、JVM 守門與 Skill 整合） |
+| [[sources/Starter_Nuxt與frontend工作流全貌]] | guide | Nuxt Starter 與 `storycode-frontend` 六支 Skill、Hooks 與 CMS 契約全貌 |
 
 ---
 
@@ -220,6 +220,10 @@
 | [[notes/Nuxt/深潛 Vue 3 響應式系統：解析依賴追蹤與效能設計]] | 用 effect、track、trigger 與動態依賴清理理解 Vue 3 響應式更新 |
 | [[notes/TS/六角學院 ＆ TypeScript 實戰課 - 打造工程師型別思維]] | 從型別推論、unknown、泛型與 Utility Types 建立 TypeScript 與 Vue 3 型別思維 |
 | [[notes/Nuxt/從入門到被開除 90% 的前端工程師都寫錯的 SSR]] | 用五個案例理解 SSR 的一次性輸出、async context、Suspense、URL 與跨請求記憶體陷阱 |
+| [[notes/ai/ai-agent-專案怎麼驗收-成功率-轉專人處理與交接標準]] | 以 Golden Dataset、3 次重跑評測、Shadow Mode 與 RUNBOOK 落地 AI Agent 驗收 |
+| [[notes/aws/第一堂-aws-入門與帳戶管理-918上課]] | AWS Region 選型、AZ 故障範圍、HA／DR 備援分級與月度預算警報設定 |
+| [[notes/aws/第二堂-iam-身份與權限管理-923上課]] | Root vs IAM User、Policy-Group-User 架構、Policy JSON 與企業最小權限實務 |
+| [[notes/設計/用-figma-打造絕佳-ui-ux]] | Hahow Figma UI/UX 課程參考入口（待補充課堂筆記） |
 
 ---
 

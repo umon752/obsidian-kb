@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/nuxt", "topic/seo", "topic/canonical", "status/draft"]
 summary: "說明 Nuxt 中 robots 與 canonical 的全域、頁面層級配置分工。"
-sources: ["raw/Nuxt/robots-and-canonical.md"]
+sources: ["raw/nuxt/robots-and-canonical.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

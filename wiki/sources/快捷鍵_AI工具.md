@@ -1,45 +1,23 @@
 ---
 type: source
 author: ai
-tags: ["domain/devtools", "domain/ai", "topic/快捷鍵", "topic/CopilotCLI", "topic/ClaudeCode", "status/draft"]
-summary: "Copilot CLI 與 Claude Code 的 slash 指令對照表，涵蓋 session、agent、權限、MCP 等常用指令"
-sources: ["raw/快捷鍵集/AI.md"]
-created: "2026-05-02"
-updated: "2026-05-02"
+tags: ["domain/ai", "topic/快捷鍵", "status/stable"]
+summary: "整理 Copilot CLI 與 Claude Code 常用斜線指令對照表，以及 Codex Homebrew 升級指令"
+sources: ["raw/快捷鍵集/ai.md"]
+created: "2026-08-13"
+updated: "2027-01-02"
 ---
 
-# 快捷鍵 — AI 工具（Copilot CLI vs Claude Code）
+# AI CLI 指令與 Codex 常用速查
 
 ## 來源資訊
-- 類型：快捷鍵對照表
-- 工具：GitHub Copilot CLI、Claude Code
+- 來源檔案：`raw/快捷鍵集/ai.md`（已併入原 `codex-常用.md`）
 
 ## 核心要點
-
-### 兩者共有指令
-- `/help`、`/model`、`/status`、`/usage`、`/clear`、`/compact`
-- `/context`、`/cwd`、`/cd`、`/exit`、`/resume`、`/rename`、`/session`
-- `/plan`、`/review`、`/diff`、`/agent`、`/init`、`/permissions`、`/list-dirs`
-- `/config`、`/mcp`、`/plugin`、`/skills`、`/theme`、`/terminal-setup`
-- `/login`、`/logout`、`/user`、`/lsp`、`/share`、`/rewind`
-
-### Copilot CLI 獨有
-- `/models`（列出可用模型）
-- `/new`（新 session 別名）
-- `/fleet`（平行 sub-agent 模式）
-- `/delegate`（任務委派，自動產生 PR）
-- `/add-dir`、`/allow-all`、`/reset-allowed-tools`（權限管理）
-- `/quit`
-
-### Claude Code 獨有
-- `/cost`（token/成本統計）
-- `/memory`（CLAUDE.md 記憶管理）
-- `/doctor`（環境健康檢查）
-- `/debug`、`/export`、`/copy`、`/tasks`、`/todos`
-- `/teleport`、`/desktop`（遠端 session 切換）
-- `/agents`（sub-agent 管理）
-- `/hooks`（自動化 hook）
+- **跨工具共通斜線指令**：`/help`、`/model`、`/status`、`/usage`、`/clear`、`/compact`、`/context`、`/plan`、`/review`、`/diff`、`/mcp`、`/skills`、`/permissions`、`/rewind` 等在 Copilot CLI 與 Claude Code 皆有對應功能。
+- **Claude Code 專屬指令**：`/cost`（Token 成本統計）、`/memory`（記憶檔管理）、`/doctor`（環境健康檢查）、`/tasks`、`/todos`、`/teleport`、`/desktop`、`/agents`、`/hooks`。
+- **Copilot CLI 專屬指令**：`/models`、`/new`、`/quit`、`/fleet`（平行子代理）、`/delegate`（自動委派 PR）、`/add-dir`、`/allow-all`。
+- **Codex 維護指令**：透過 Homebrew 升級版本執行 `brew upgrade codex`。
 
 ## 關聯頁面
-- [[entities/工具_ClaudeCode]]
-- [[entities/工具_Cursor]]
+- [[guides/設定_Global_AI設定總覽]]

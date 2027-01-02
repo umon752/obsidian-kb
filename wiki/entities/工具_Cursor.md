@@ -3,7 +3,7 @@ type: entity
 author: collaborative
 tags: ["domain/ai", "topic/cursor", "status/draft"]
 summary: "AI-first 程式碼編輯器，內建 AI 補全與對話，透過 .cursor/rules/ 與 .cursorignore 管理安全規則"
-sources: ["raw/AI 安全設定檔 334b9bff19ce80928529f7e31d9e2567.md"]
+sources: ["raw/安裝/ai-安全設定檔.md"]
 created: "2026-05-01"
 updated: "2026-05-01"
 ---

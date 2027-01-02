@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/coding-style", "topic/命名規範", "status/draft"]
 summary: "前端 Coding Style Guide：CSS 以 BEM 規範命名、JS 單引號與 jQuery 前綴、資料夾結構規劃與檔案命名方式"
-sources: ["raw/文件/Coding Style Guide.md"]
+sources: ["raw/規範/coding-style-guide.md"]
 created: "2026-05-02"
 updated: "2026-05-02"
 ---

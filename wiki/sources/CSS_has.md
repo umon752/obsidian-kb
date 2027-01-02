@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/has", "status/draft"]
 summary: "CSS :has() 關係選擇器依子元素狀態套用父層樣式的範例"
-sources: ["raw/CSS/has.md"]
+sources: ["raw/css/has.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

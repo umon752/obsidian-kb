@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/design", "topic/figma", "topic/快捷鍵", "status/draft"]
 summary: "Figma 常用快捷鍵，包含 Prototype 預覽、面板切換、Dev Mode 等操作"
-sources: ["raw/快捷鍵集/Figma.md"]
+sources: ["raw/快捷鍵集/figma.md"]
 created: "2026-05-02"
 updated: "2026-05-02"
 ---

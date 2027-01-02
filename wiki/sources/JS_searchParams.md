@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/javascript", "topic/url", "topic/search-params", "status/draft"]
 summary: "以 URLSearchParams 與 History API 讀寫 query string，並處理瀏覽器前進後退"
-sources: ["raw/JS/wang-zhi-cha-xun-can-shu-searchparams.md"]
+sources: ["raw/js/網址查詢參數-searchparams.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

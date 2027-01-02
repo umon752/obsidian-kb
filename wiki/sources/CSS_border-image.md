@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/border", "status/draft"]
 summary: "整理 border-image 的漸層邊框寫法，以及用偽元素與 mask 製作圓角漸層邊框"
-sources: ["raw/CSS/border-image.md"]
+sources: ["raw/css/border-image.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

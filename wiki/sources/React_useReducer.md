@@ -1,19 +1,24 @@
 ---
 type: source
 author: ai
-tags: ["domain/react", "topic/hooks", "topic/reducer", "status/draft"]
-summary: "useReducer 以純 reducer 集中處理互相關聯的狀態與 action，適合複雜流程與表單"
-sources: ["raw/React/usereducer.md"]
+tags: ["domain/前端", "topic/React", "status/stable"]
+summary: "整理 React useReducer 使用時機、純函式 reducer 規範，以及 dispatch 中介者派發模式"
+sources: ["raw/react/usereducer.md"]
 created: "2026-08-13"
-updated: "2026-08-13"
+updated: "2027-01-02"
 ---
 
-# React useReducer
+# React useReducer 與 dispatch
+
+## 來源資訊
+- 來源檔案：`raw/react/usereducer.md`（已併入原 `dispatch-派發.md`）
 
 ## 核心要點
+- **使用時機**：狀態間有複雜邏輯或流程關聯、單一動作同時影響多個 state（`useState` 超過 3 個且互相影響）、想集中維護邏輯或為 Redux 鋪路。
+- **`reducer` 純函式原則**：相同 `(state, action)` 必回傳相同新狀態；不可直接修改原 `state`，且不可含 `fetch`、`setTimeout`、`console.log` 等副作用。
+- **`dispatch` 派發角色**：作為 `useReducer` 的觸發器，只負責送出 `action`（如 `dispatch({ type: 'increment' })`）給 reducer 處理。
+- **中介者模式思維**：`dispatch` 採「只送出任務、不管如何處理」的鬆耦合設計，讓狀態更新流程更清晰好維護。
 
-- 當多個 state 互相影響、流程或表單邏輯複雜，或希望集中管理狀態時，可考慮 `useReducer`。
-- reducer 接收 `state` 與 `action`，回傳新的 state；不可直接修改舊 state，也不應包含 fetch、timer 或 console 等副作用。
-- `dispatch` 是送出 action 的觸發器，reducer 再依 action type 決定狀態變化。
-- 這種 action／reducer 結構也可作為未來導入 Redux 的基礎。
-
+## 關聯頁面
+- [[sources/React_useState]]
+- [[sources/React_useContext]]

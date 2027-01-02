@@ -3,7 +3,7 @@ type: concept
 author: ai
 tags: ["domain/ai", "topic/a2a", "status/draft"]
 summary: "A2A 描述 AI 代理之間的通訊與任務協作；具體發現、授權與觀測方式依實作而定"
-sources: ["raw/AI SEO/a2ui_a2a.md"]
+sources: ["raw/ai/ui/a2ui-a2a.md"]
 created: "2026-09-28"
 updated: "2026-09-28"
 ---
@@ -21,5 +21,5 @@ A2A（Agent-to-Agent）在本素材中指代理彼此或代理與企業平台交
 
 ## 關聯內容
 - 代理輸出互動介面的概念：[[concepts/概念_A2UI宣告式介面]]
-- MCP 來源摘要：[[sources/MCP模型上下文協定]]
+- MCP 來源摘要：[[sources/AI_MCP概念與工具整合]]
 - [[sources/A2UI_A2A技術指南]]

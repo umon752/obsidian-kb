@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/dialog", "status/draft"]
 summary: "CSS ::backdrop 偽元素搭配 dialog modal 使用的參考與基本開關方式"
-sources: ["raw/CSS/backdrop.md"]
+sources: ["raw/css/backdrop.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

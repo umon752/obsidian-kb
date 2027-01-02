@@ -3,7 +3,7 @@ type: guide
 author: collaborative
 tags: ["domain/ai", "topic/ClaudeCode", "topic/安全設定", "status/draft"]
 summary: "Claude Code 安全設定步驟：設定 settings.json 的 allow/ask/deny 規則、sandbox 與 hooks"
-sources: ["raw/AI 安全設定檔 334b9bff19ce80928529f7e31d9e2567.md"]
+sources: ["raw/安裝/ai-安全設定檔.md"]
 created: "2026-05-01"
 updated: "2026-05-01"
 ---

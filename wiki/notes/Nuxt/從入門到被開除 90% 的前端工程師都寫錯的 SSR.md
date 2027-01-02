@@ -3,7 +3,7 @@ type: note
 author: ai
 tags: ["nuxt/ssr", "vue/composition-api", "vue/suspense", "nuxt/fetch", "nodejs/memory", "status/draft"]
 summary: "用五個案例理解 SSR 的一次性輸出、async context、Suspense、URL 與跨請求記憶體陷阱。"
-sources: ["raw/notes/Nuxt/從入門到被開除 90% 的前端工程師都寫錯的 SSR.md"]
+sources: ["raw/00-study-sources/nuxt/從入門到被開除-90-前端工程師都寫錯的-ssr.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

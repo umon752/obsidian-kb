@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/design", "domain/devtools", "topic/impeccable", "status/draft"]
 summary: "整理 Impeccable 從產品與設計文件建立，到 UI 調整、檢討、精修與稽核的指令流程"
-sources: ["raw/AI/impeccable-quick-guide.md"]
+sources: ["raw/ai/impeccable-快速使用指南.md"]
 created: "2026-09-28"
 updated: "2026-09-28"
 ---

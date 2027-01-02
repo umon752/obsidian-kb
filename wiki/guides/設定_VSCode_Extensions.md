@@ -3,7 +3,7 @@ type: guide
 author: collaborative
 tags: ["domain/devtools", "topic/vscode", "status/draft"]
 summary: "VS Code 個人常用 Extensions 清單，依輔助、Sass、外觀、Git、AI、語言、MCP 分類"
-sources: ["raw/VS Code 2b3b9bff19ce80ccbc63de9ad1532196.md"]
+sources: ["raw/安裝/vs-code.md"]
 created: "2026-05-01"
 updated: "2026-05-01"
 ---

@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/devtools", "topic/git", "topic/協作流程", "status/draft"]
 summary: "團隊 Git 開發協作流程：三分支規範（master/release/dev）、commit 格式、GitLab issue 管理與標籤說明"
-sources: ["raw/文件/Git 開發協作流程/Git 開發協作流程.md"]
+sources: ["raw/規範/git-開發協作流程/git-開發協作流程.md"]
 created: "2026-05-02"
 updated: "2026-05-02"
 ---

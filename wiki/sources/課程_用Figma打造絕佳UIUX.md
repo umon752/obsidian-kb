@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/design", "topic/figma", "topic/uiux", "status/draft"]
 summary: "記錄用 Figma 打造 UI/UX 絕佳體驗的課程入口與學習素材。"
-sources: ["raw/課程/用Figma打造絕佳UI:UX.md"]
+sources: ["raw/00-study-sources/設計/用-figma-打造絕佳-ui-ux.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

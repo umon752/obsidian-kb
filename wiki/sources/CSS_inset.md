@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/positioning", "status/draft"]
 summary: "CSS inset shorthand 取代 top、right、bottom、left 設定定位元素邊距"
-sources: ["raw/CSS/inset.md"]
+sources: ["raw/css/inset.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/mask", "status/draft"]
 summary: "CSS mask-image 語法：線性/放射狀羽化效果、圖片形狀遮罩、SVG mask 搭配高斯模糊實現自然羽化"
-sources: ["raw/語法/CSS.md"]
+sources: ["raw/css/css-語法筆記.md"]
 created: "2026-05-02"
 updated: "2026-05-02"
 ---

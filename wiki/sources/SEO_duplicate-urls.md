@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/seo", "topic/url", "topic/canonical", "status/draft"]
 summary: "整理片段、hashbang 與 query parameter 造成重複網址時的收錄與 canonical 策略。"
-sources: ["raw/SEO/zhong-fu-wang-zhi-duplicate-urls.md"]
+sources: ["raw/seo/重複網址-duplicate-urls.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

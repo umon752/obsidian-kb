@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/backend", "topic/php", "topic/語法", "status/draft"]
 summary: "PHP 常用語法速查：for 迴圈的替代語法、index 輸出、多行註解、時間戳輸出"
-sources: ["raw/語法/PHP 語法.md"]
+sources: ["raw/php/php-語法.md"]
 created: "2026-05-02"
 updated: "2026-05-02"
 ---

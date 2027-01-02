@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/devops", "topic/linux", "topic/docker", "status/draft"]
 summary: "整理 Linux 指令、Ubuntu 容器操作與 Docker 環境驗收流程"
-sources: ["raw/AWS/linux-commands.md"]
+sources: ["raw/devops/linux-指令整理.md"]
 created: "2026-09-10"
 updated: "2026-09-10"
 ---

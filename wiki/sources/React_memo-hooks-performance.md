@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/react", "topic/hooks", "topic/performance", "status/draft"]
 summary: "比較 useMemo、useCallback 與 memo 分別記憶值、函式參考與元件渲染結果的情境"
-sources: ["raw/React/usememo-and-usecallback-and-memo-xiao-neng-you.md"]
+sources: ["raw/react/usememo-usecallback-memo-效能優化.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/設計資源", "topic/guideline", "status/draft"]
 summary: "各平台品牌使用規範連結：LINE、Google Play、App Store；即時通訊、日曆嵌入工具推薦"
-sources: ["raw/文件/各服務 Guideline.md"]
+sources: ["raw/規範/各服務-guideline.md"]
 created: "2026-05-02"
 updated: "2026-05-02"
 ---

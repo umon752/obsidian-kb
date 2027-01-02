@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/rendering", "topic/ssr", "status/draft"]
 summary: "比較傳統 SSR、CSR、SPA、SSG、ISR 與現代 SSR 的 SEO、效能、路由與部署取捨"
-sources: ["raw/JS/wang-ye-xuan-ran-mo-shi.md"]
+sources: ["raw/js/網頁渲染模式.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

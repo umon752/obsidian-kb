@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/seo", "topic/analytics", "topic/ga4", "topic/gtm", "status/draft"]
 summary: "整理 Data Layer、GTM、GA4 與 Looker Studio 的分析資料流與環境管理。"
-sources: ["raw/SEO/ga.md"]
+sources: ["raw/seo/ga.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

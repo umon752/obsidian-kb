@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/scroll", "status/draft"]
 summary: "CSS overscroll-behavior 參考資料，用於控制滾動鏈與過度滾動行為"
-sources: ["raw/CSS/overflow-behavior.md"]
+sources: ["raw/css/overflow-behavior.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

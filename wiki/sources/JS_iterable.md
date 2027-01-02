@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/javascript", "topic/iterable", "topic/collection", "status/draft"]
 summary: "整理 Iterable、Set、Map、WeakMap、Symbol.iterator 與 iterator helpers 的使用方式"
-sources: ["raw/JS/ke-die-dai-de-xing-bie-iterable.md"]
+sources: ["raw/js/可迭代的型別-iterable.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

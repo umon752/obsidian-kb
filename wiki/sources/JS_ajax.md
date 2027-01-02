@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/javascript", "topic/ajax", "topic/api", "status/draft"]
 summary: "比較 AJAX 查詢使用 GET query 與 POST body 的情境、URL 狀態同步與錯誤處理"
-sources: ["raw/JS/ajax.md"]
+sources: ["raw/js/ajax.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

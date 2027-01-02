@@ -3,7 +3,7 @@ type: guide
 author: collaborative
 tags: ["domain/devtools", "topic/vscode", "status/draft"]
 summary: "VS Code 個人自訂 Snippets，涵蓋 JS（log/qs/swiper 等）、Sass（@use）、Vue（SFC 結構）"
-sources: ["raw/VS Code 2b3b9bff19ce80ccbc63de9ad1532196.md"]
+sources: ["raw/安裝/vs-code.md"]
 created: "2026-05-01"
 updated: "2026-05-01"
 ---

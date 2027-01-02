@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/shadow", "status/draft"]
 summary: "CSS box-shadow 外陰影與內陰影的設定範例"
-sources: ["raw/CSS/box-shadow.md"]
+sources: ["raw/css/box-shadow.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

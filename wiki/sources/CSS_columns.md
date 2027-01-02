@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/multi-column", "status/draft"]
 summary: "CSS columns 多欄排版的參考連結與 CodePen 實例"
-sources: ["raw/CSS/columns.md"]
+sources: ["raw/css/columns.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

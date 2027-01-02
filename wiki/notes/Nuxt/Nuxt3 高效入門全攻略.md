@@ -3,7 +3,7 @@ type: note
 author: ai
 tags: ["nuxt/core", "nuxt/ssr", "nuxt/routing", "nuxt/composables", "nuxt/server", "nuxt/pinia", "nuxt/i18n", "status/draft"]
 summary: "從 Nuxt 3 目錄與 SSR 出發，掌握資料獲取、SEO、狀態管理、Server API 與部署基礎。"
-sources: ["raw/notes/Nuxt/Nuxt3 高效入門全攻略.md"]
+sources: ["raw/00-study-sources/nuxt/nuxt3-高效入門全攻略.pdf"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

@@ -3,7 +3,7 @@ type: concept
 author: collaborative
 tags: ["domain/typescript", "topic/utility-types", "topic/型別操作", "status/draft"]
 summary: "TypeScript 內建 Utility Types 對照表，涵蓋 Pick、Omit、Partial、Required、Record、Exclude、Extract、ReturnType 等常用工具型別的定義、語法與使用時機"
-sources: ["raw/notes/TS/六角學院 ＆ TypeScript 實戰課 - 打造工程師型別思維.pdf"]
+sources: ["raw/00-study-sources/ts/六角學院-typescript-實戰課-打造工程師型別思維.pdf"]
 created: "2026-05-10"
 updated: "2026-05-10"
 ---

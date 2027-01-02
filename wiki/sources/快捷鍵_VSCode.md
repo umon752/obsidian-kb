@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/devtools", "topic/vscode", "topic/快捷鍵", "status/draft"]
 summary: "VS Code 完整快捷鍵清單，涵蓋多游標、搜尋、編輯區分割、Tab 切換、程式碼摺疊等操作"
-sources: ["raw/快捷鍵集/VS Code.md"]
+sources: ["raw/快捷鍵集/vs-code.md"]
 created: "2026-05-02"
 updated: "2026-05-02"
 ---

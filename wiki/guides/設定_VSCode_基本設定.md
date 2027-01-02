@@ -3,7 +3,7 @@ type: guide
 author: collaborative
 tags: ["domain/devtools", "topic/vscode", "status/draft"]
 summary: "VS Code 核心 settings.json 設定，涵蓋 Sass 編譯、Todo Tree、Emmet、Prettier 格式化與基本編輯器選項"
-sources: ["raw/VS Code 2b3b9bff19ce80ccbc63de9ad1532196.md"]
+sources: ["raw/安裝/vs-code.md"]
 created: "2026-05-01"
 updated: "2026-05-01"
 ---

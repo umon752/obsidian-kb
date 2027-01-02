@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/react", "topic/component", "topic/rendering", "status/draft"]
 summary: "整理 React 函式元件重繪、Virtual DOM、shallow comparison 與 Concurrent render 特性"
-sources: ["raw/React/react-yuan-jian.md"]
+sources: ["raw/react/react-元件.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

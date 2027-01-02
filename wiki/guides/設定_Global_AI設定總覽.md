@@ -6,7 +6,7 @@ summary: "整理 ~/.agents 共用 AI 設定、Skills、Rules、非機密 Config 
 sources: ["~/.agents/SETUP.md", "~/.agents/SKILLS.md", "~/.agents/DOCS.md"]
 created: "2026-12-26"
 updated: "2027-01-02"
-agents_commit: "85d4051"
+agents_commit: "5e37e78"
 agents_commit_date: "2027-01-02"
 skills_total: 84
 skills_shared: 82
@@ -16,7 +16,7 @@ skills_codex_only: 2
 
 # Global AI 設定總覽
 
-> 自動從 `~/.agents/` 同步產生（來源 commit：`85d4051`／`2027-01-02`）。此頁為給人查閱的清單總覽，豁免 `schema.md` 單頁 1000 字拆頁限制。
+> 自動從 `~/.agents/` 同步產生（來源 commit：`5e37e78`／`2027-01-02`）。此頁為給人查閱的清單總覽，豁免 `schema.md` 單頁 1000 字拆頁限制。
 > 要手動重新同步，執行：`python3 ~/.agents/scripts/sync_kb_overview.py`
 
 ## 總覽統計
@@ -26,9 +26,11 @@ skills_codex_only: 2
 | Skills 總數 | 84 | 共用 82 個、Codex 專用 2 個 |
 | Claude 白名單同步 | 67 | 依 `claude-skills.json` 連結至 `~/.claude/skills/` |
 | 共用文件 (`docs/`) | 6 | 登錄於 `~/.agents/DOCS.md` |
+| 流程與說明 (`intruction/`) | 7 | HTML 流程圖與 SOP 說明文件 |
 | Codex Profiles / Rules | 3 / 1 | 位於 `codex/profiles/` 與 `codex/rules/` |
 | Claude Hooks / Mods / Rules | 2 / 1 / 1 | 位於 `claude/` |
-| Herdr 範本 | 2 | 位於 `herdr/templates/` |
+| Herdr 範本與客製化 | 10 | Templates 2 個與 App Layouts／Mods |
+| 專案沙盒範本 (`sandbox-template/`) | 7 | 強化版 Docker Dev Container 與 CLI 腳本 |
 
 ## 整體架構與同步機制
 
@@ -36,6 +38,31 @@ skills_codex_only: 2
 - **Git 自動同步**：`git -C ~/.agents pull`（merge / rebase）完成後，由 `.githooks/` 觸發 `scripts/sync_after_git.py`，依序執行 `setup_shared.py` 與 `sync_kb_overview.py`。
 - **安全邊界**：登入憑證、Token、MCP 機密環境變數、專案信任、個人核准、對話紀錄、快取與完整掃描暫存一律留在本機，不進入此總覽頁。
 - **不自動 commit 知識庫**：同步腳本只更新本檔案，不會自動對 `obsidian-kb` 執行 commit 或 push。
+
+### 目錄全貌與責任分工
+
+| 目錄 / 檔案 | 責任與用途 | 部署 / 使用方式 |
+| --- | --- | --- |
+| `AGENTS.md`、`docs/` | 跨工具共用行為規範、Git Commit、設計與交付標準文件 | 連結至各工具設定目錄 |
+| `skills/`、`SKILLS.md`、`claude-skills.json`、`.skill-lock.json` | 跨工具共用 Skills 來源、清單索引、Claude 白名單與第三方 lock 檔 | Codex／Antigravity 原生讀取；Claude 依白名單 symlink |
+| `claude/` | Claude Code 專屬 `CLAUDE.md`、受管設定、Rules、Hooks 與 Mods | 由 `setup_shared.py` 三方合併設定與建立連結 |
+| `codex/` | Codex 專屬設定片段、執行規則、角色 Profiles 與專用 Skills | 由 `setup_shared.py` 合併設定與逐項連結 |
+| `herdr/` | Herdr Core 圖片專員範本（`templates/`）與 Herdr App Layouts／Mods | 連結至 `~/.config/herdr-core/` 與 `~/.config/herdr-app/` |
+| `sandbox-template/` | 單一專案強化版 Docker Dev Container 範本（出口防火牆白名單與 CLI） | `~/.zshrc` 引入 `sandbox-cli.zsh`，進專案執行 `ai-sandbox-init` |
+| `intruction/` | 各類 Skill 工作流 HTML 流程圖、互補建議與 SOP 說明文件 | 供人查閱與團隊對齊流程 |
+| `scripts/`、`.githooks/` | 共用設定部署、Skill 掃描入口、圖片委派、自動同步與資料 CLI | 本機直接執行或由 Git hook 自動觸發 |
+| `risky-skills.md` | 曾有 `LOW` 以上掃描 findings 的 Skill 風險登錄（含 manifest SHA-256） | 跨電腦版控；完整掃描報告留在本機 `~/.local/state/` |
+
+### 核心安全、審查與自動化機制
+
+| 機制 | 觸發時機 | 運作方式與把關規則 |
+| --- | --- | --- |
+| Skill 安裝安全審查（`skill-install-guard`） | 下載、安裝、匯入或更新任何 Agent Skill 前 | 一律經 `sh ~/.agents/scripts/skill-install-guard` 放入隔離暫存區，以 Cisco Skill Scanner 靜態掃描並計算 manifest SHA-256；無高風險須 `APPROVE <id>`，有 `HIGH`/`CRITICAL` findings 預設 `blocked` 須逐項揭露並 `OVERRIDE <id>`，有 `LOW` 以上 findings 必登錄於 `risky-skills.md`。 |
+| 專案下載與套件隔離（`sandbox-template/`） | 在專案執行 `npm`、`pip`、`curl`、`git clone` 等外部下載／安裝時 | 專案含 `.devcontainer/` 時一律於 Docker 沙盒執行（只掛載單一 `/workspace`、不掛宿主憑證、root 唯讀出口防火牆白名單與預設 `NPM_CONFIG_IGNORE_SCRIPTS=true`）；專案無 `.devcontainer/` 時下載或安裝套件前先向使用者確認。 |
+| Claude Code 即時品質 Hooks | Claude 執行 `git commit` 前／寫入 Skill 檔案後 | `PreToolUse` 的 `check-commit-msg.py` 驗證 commit 訊息格式（不合格擋下）；`PostToolUse` 的 `check-skill-files.py` 檢查自訂 Skill 繁體中文、禁簡體與 `STORYCODE` 品牌命名；`skill-sync-guard` mod 提醒同步連結。 |
+| 跨電腦設定同步（`.githooks/` + `setup_shared.py`） | `git -C ~/.agents pull` 整合新提交後 | 自動執行 `--dry-run`、三方合併受管設定、symlink 部署與 `--check`，寫入前先備份至 `~/.local/state/shared-agents/backups/`，並同步更新本總覽頁；衝突或需撤下連結時停止等待人工處理。 |
+| 圖片任務委派（Herdr Core + `image-task`） | 無內建生圖工具的 Agent（如 Claude Code）需生圖／改圖時 | 透過 `scripts/image-task`（`start` / `wait` / `clean`）委派給 `herdr/templates/` 的圖片專員，在獨立 job 目錄產圖，不直接修改專案；涉及客戶未公開素材前先確認。 |
+| 機密與本機狀態邊界 | 任何跨電腦同步、部署或對外傳送前 | 登入憑證、API Token、MCP 機密環境變數、專案信任、個人核准、對話紀錄、快取與完整掃描暫存一律留在本機，不進入 `~/.agents` Git 與此總覽頁。 |
 
 ## Rules 與共用文件
 
@@ -200,6 +227,45 @@ skills_codex_only: 2
 | `verify_shared_setup.py` | 驗證或輔助腳本 |
 | `verify_storycode_data.py` | 驗證或輔助腳本 |
 | `verify_storycode_documents.py` | 驗證或輔助腳本 |
+
+## 流程與說明文件 (`~/.agents/intruction/`)
+
+| 檔案 | 類型 | 說明 |
+| --- | --- | --- |
+| `storycode-Wireframe-流程圖.html` | HTML 流程圖 | STORYCODE Wireframe 生成流程圖 |
+| `storycode-diff-verify-流程圖.html` | HTML 流程圖 | STORYCODE Diff 交付驗收流程圖 |
+| `storycode-frontend-與-qa-skill-互補建議.md` | Markdown 說明 | storycode-frontend 與 storycode-*-qa 互補建議 |
+| `storycode-上架資料整理-流程圖.html` | HTML 流程圖 | STORYCODE 上架資料整理流程圖 |
+| `storycode-文章skills-流程圖.html` | HTML 流程圖 | STORYCODE 文章產製與上稿流程圖 |
+| `storycode-測試skills-流程圖.html` | HTML 流程圖 | STORYCODE 測試 Skills 流程圖 |
+| `測試SOP-待決定事項.html` | HTML 流程圖 | 測試 SOP 待決定事項 |
+
+## Herdr 範本與客製化 (`~/.agents/herdr/`)
+
+| 類別 | 項目 | 部署位置 | 說明 |
+| --- | --- | --- | --- |
+| Templates | `image-creator-gemini.md` | `~/.config/herdr-core/templates` | 透過 Antigravity（Gemini）委派生圖／改圖的圖片專員範本 |
+| Templates | `image-creator.md` | `~/.config/herdr-core/templates` | 透過 Codex 委派生圖／改圖的圖片專員範本 |
+| App Layouts | `codd.json` | `~/.config/herdr-app/layouts/` | Herdr App 客製化版面配置 |
+| App Mods | `codd-diff` | `~/.config/herdr-app/mods/` | Herdr App 客製化功能模組 |
+| App Mods | `codd-files` | `~/.config/herdr-app/mods/` | Herdr App 客製化功能模組 |
+| App Mods | `codd-git-graph` | `~/.config/herdr-app/mods/` | Herdr App 客製化功能模組 |
+| App Mods | `codd-notes` | `~/.config/herdr-app/mods/` | Herdr App 客製化功能模組 |
+| App Mods | `codd-side` | `~/.config/herdr-app/mods/` | Herdr App 客製化功能模組 |
+| App Mods | `codd-tabs` | `~/.config/herdr-app/mods/` | Herdr App 客製化功能模組 |
+| App Mods | `codd-telemetry` | `~/.config/herdr-app/mods/` | Herdr App 客製化功能模組 |
+
+## 專案隔離沙盒範本 (`~/.agents/sandbox-template/`)
+
+| 檔案 | 用途 |
+| --- | --- |
+| `.devcontainer/Dockerfile` | 建置非 root（`node`）執行環境，寫死 root 唯讀白名單並預設 `NPM_CONFIG_IGNORE_SCRIPTS=true` |
+| `.devcontainer/allowed-domains.txt` | 允許外連的套件與程式碼來源網域白名單（GitHub、npm、PyPI） |
+| `.devcontainer/devcontainer.json` | 容器掛載設定：只掛單一 `/workspace`，拔除多餘 Linux capabilities、不掛載宿主憑證與 Docker socket |
+| `.devcontainer/init-firewall.sh` | 容器啟動時以 root 鎖定 IPv4/IPv6 出口防火牆，只放行白名單網域 |
+| `README.md` | 強化版 Docker Dev Container 專案沙盒完整使用說明與安全設計 |
+| `apply-to-project.sh` | 將 `.devcontainer` 範本複製到單一專案（含防呆拒絕上層或系統目錄） |
+| `sandbox-cli.zsh` | 透過 `~/.zshrc` 引入的快捷指令（`ai-sandbox-init`、`ai-sandbox-run`、`--offline`、`--rebuild`） |
 
 ## 人工備註
 

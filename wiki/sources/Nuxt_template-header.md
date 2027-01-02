@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/nuxt", "topic/navigation", "topic/api", "status/draft"]
 summary: "整理以後端選單驅動 Nuxt Header 的型別、轉換、遞迴與安全注意事項。"
-sources: ["raw/Nuxt/template/02 Nuxt template header.md"]
+sources: ["raw/nuxt/template/02-nuxt-template-header.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

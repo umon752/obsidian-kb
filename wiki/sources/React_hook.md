@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/react", "topic/hooks", "topic/component", "status/draft"]
 summary: "比較 React Hook 與一般函式，整理 Hook 的狀態、重繪與只能在頂層呼叫的限制"
-sources: ["raw/React/hook.md"]
+sources: ["raw/react/hook.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

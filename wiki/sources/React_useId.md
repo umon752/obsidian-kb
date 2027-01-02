@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/react", "topic/hooks", "topic/accessibility", "status/draft"]
 summary: "useId 產生可用於 aria-describedby 等無障礙屬性的穩定唯一 ID"
-sources: ["raw/React/useid.md"]
+sources: ["raw/react/useid.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

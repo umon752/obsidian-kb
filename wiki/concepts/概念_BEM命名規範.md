@@ -3,7 +3,7 @@ type: concept
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/命名規範", "status/draft"]
 summary: "BEM（Block Element Modifier）是一種 CSS class 命名方法論，透過 block__element--modifier 結構提升可讀性與維護性"
-sources: ["raw/文件/Coding Style Guide.md"]
+sources: ["raw/規範/coding-style-guide.md"]
 created: "2026-05-02"
 updated: "2026-05-02"
 ---

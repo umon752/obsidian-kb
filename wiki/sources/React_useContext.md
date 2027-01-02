@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/react", "topic/hooks", "topic/context", "status/draft"]
 summary: "以 createContext、Provider 與 useContext 在 React 元件樹共享資料，避免逐層傳 props"
-sources: ["raw/React/usecontext.md"]
+sources: ["raw/react/usecontext.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

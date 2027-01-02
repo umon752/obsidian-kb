@@ -3,7 +3,7 @@ type: note
 author: ai
 tags: ["ai/agent", "ai/skill", "workflow/automation", "status/draft"]
 summary: "把個人執行邏輯與領域判斷轉移給 agent，建立可觸發、穩定且可維護的 skill。"
-sources: ["raw/notes/AI/Skill 實戰教學，從製作到維護的完整指南.md"]
+sources: ["raw/00-study-sources/ai/skill-實戰教學-從製作到維護的完整指南.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

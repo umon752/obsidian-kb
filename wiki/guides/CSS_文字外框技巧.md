@@ -3,7 +3,7 @@ type: guide
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/text-effects", "status/draft"]
 summary: "CSS 純文字外框效果的幾種實作技巧比較"
-sources: ["raw/文件/CSS 文字外框.md"]
+sources: ["raw/css/css-文字外框.md"]
 created: "2026-05-02"
 updated: "2026-05-02"
 ---

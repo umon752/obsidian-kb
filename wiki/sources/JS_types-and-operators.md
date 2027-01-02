@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/javascript", "topic/types", "topic/operators", "status/draft"]
 summary: "JavaScript 型別與一元、二元、三元運算子的參考文章索引"
-sources: ["raw/JS/xing-bie-yun-suan-zi.md"]
+sources: ["raw/js/型別與運算子.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

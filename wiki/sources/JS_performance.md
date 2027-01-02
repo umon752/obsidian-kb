@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/performance", "topic/animation", "status/draft"]
 summary: "整理瀏覽器 Render pipeline、Reflow、Repaint、FLIP、Web Animation API 與 60 FPS 更新"
-sources: ["raw/JS/xiao-neng-performance.md"]
+sources: ["raw/js/效能-performance.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

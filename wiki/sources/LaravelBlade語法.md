@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/backend", "topic/laravel", "topic/blade", "topic/php", "status/draft"]
 summary: "Laravel Blade 模板引擎語法全覽：輸出、條件、迴圈、區塊、include、component、JSON 輸出、語系、自訂 directive"
-sources: ["raw/語法/Laravel Blade 語法/Laravel Blade 語法.md"]
+sources: ["raw/php/laravel-blade-語法/laravel-blade-語法.md"]
 created: "2026-05-02"
 updated: "2026-05-02"
 ---

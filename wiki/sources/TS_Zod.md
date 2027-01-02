@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/typescript", "topic/zod", "topic/runtime-validation", "status/draft"]
 summary: "Zod 以單一 schema 同時執行 runtime 驗證與推導 TypeScript 型別"
-sources: ["raw/TS/zod.md"]
+sources: ["raw/ts/zod.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

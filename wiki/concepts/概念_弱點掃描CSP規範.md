@@ -3,7 +3,7 @@ type: concept
 author: ai
 tags: ["domain/frontend", "topic/security", "topic/csp", "topic/弱點掃描", "status/draft"]
 summary: "前端資安規範核心概念：CSP（Content Security Policy）白名單機制，搭配 nonce、禁止 inline/CDN 等守則防範 XSS"
-sources: ["raw/文件/弱點掃描規範說明.md"]
+sources: ["raw/資安/弱點掃描規範說明.md"]
 created: "2026-05-02"
 updated: "2026-05-02"
 ---

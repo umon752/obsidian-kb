@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/javascript", "topic/encapsulation", "topic/closure", "status/draft"]
 summary: "以作用域、閉包與 class 封裝內部狀態，並延伸到柯里化與事件處理器引用"
-sources: ["raw/JS/feng-zhuang-encapsulation.md"]
+sources: ["raw/js/封裝-encapsulation.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

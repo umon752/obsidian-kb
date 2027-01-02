@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/accessibility", "topic/keyboard", "topic/skip-link", "status/draft"]
 summary: "整理 AccessKey、Skip Link、語意結構、focus 管理與 ARIA 屬性的無障礙實作。"
-sources: ["raw/無障礙/AccessKey、Skip-Link 與鍵盤無障礙.md"]
+sources: ["raw/無障礙/accesskey-skip-link-與鍵盤無障礙.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

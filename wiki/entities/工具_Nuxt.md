@@ -3,7 +3,7 @@ type: entity
 author: ai
 tags: ["domain/frontend", "topic/nuxt", "topic/vue", "status/draft"]
 summary: "建立在 Vue 之上的全端框架，提供 SSR、路由、資料獲取與 Nitro server 能力"
-sources: ["raw/Nuxt/PWA.md", "raw/Nuxt/debug.md", "raw/Nuxt/robots-and-canonical.md", "raw/Nuxt/template/01 Nuxt template base.md", "raw/Nuxt/template/02 Nuxt template header.md"]
+sources: ["raw/nuxt/pwa.md", "raw/nuxt/debug.md", "raw/nuxt/robots-and-canonical.md", "raw/nuxt/template/01-nuxt-template-base.md", "raw/nuxt/template/02-nuxt-template-header.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

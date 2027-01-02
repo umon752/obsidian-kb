@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/counter", "status/draft"]
 summary: "使用 CSS counter-reset、counter-increment 與 counter() 自動產生元素序號"
-sources: ["raw/CSS/counter-counter-reset-counter-increment.md"]
+sources: ["raw/css/counter-counter-reset-counter-increment.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

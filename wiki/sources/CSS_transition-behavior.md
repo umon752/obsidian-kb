@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/animation", "status/draft"]
 summary: "CSS transition-behavior 讓 display 等離散屬性具備轉場可能性，但仍需注意瀏覽器支援度"
-sources: ["raw/CSS/transition-behavior.md"]
+sources: ["raw/css/transition-behavior.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

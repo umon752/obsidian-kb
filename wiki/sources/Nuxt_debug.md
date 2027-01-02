@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/nuxt", "topic/debug", "status/draft"]
 summary: "整理 Nuxt 型別檔過期時的清理、重新產生與編輯器排除方法。"
-sources: ["raw/Nuxt/debug.md"]
+sources: ["raw/nuxt/debug.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

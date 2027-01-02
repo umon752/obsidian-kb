@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/performance", "topic/resource-loading", "status/draft"]
 summary: "整理瀏覽器資源下載優先度，以及 preload、preconnect、prefetch、defer、async 的差異"
-sources: ["raw/JS/liu-lan-qi-xia-zai-zi-yuan-de-you-xian-du.md"]
+sources: ["raw/js/瀏覽器下載資源的優先度.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/storage", "topic/indexeddb", "status/draft"]
 summary: "比較 localStorage、sessionStorage 與 IndexedDB 的容量、資料型別、索引與離線應用"
-sources: ["raw/JS/localstorage-and-sessionstorage-and-indexeddb-.md"]
+sources: ["raw/js/localstorage-sessionstorage-indexeddb-儲存方式.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

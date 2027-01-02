@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/display", "status/draft"]
 summary: "整理 display 的 multi-value 概念與 display: contents 讓子元素參與父層排版的用法"
-sources: ["raw/CSS/display.md"]
+sources: ["raw/css/display.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

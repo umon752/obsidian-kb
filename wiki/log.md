@@ -89,3 +89,15 @@ _(紀錄從此開始)_
 - 新增：[[guides/設定_Global_AI設定總覽]]
 - 更新：[[wiki/index]]、`schema.md`、`README.md`
 - 重點：建立 `~/.agents/scripts/sync_kb_overview.py` 萃取非機密清單與設定總覽，並掛入 `sync_after_git.py` 與 `AGENTS.md` 提醒
+
+## [2027-01-02] ingest + gn | raw/ 重整後批次同步、整併與匯入
+- 新增 sources（10）：[[sources/AI_GitLabCI與DeepEval評測]]、[[sources/AI_OpenSpec指令快速使用]]、[[sources/AI_LaurenTan三個核心Skill]]、[[sources/AI_pstack精選Skills使用指南]]、[[sources/AI_IntelligentUI前端實作]]、[[sources/AI_XERJ程式碼搜尋]]、[[sources/App_Android自動化測試工具指南]]、[[sources/Nuxt_前後端同網域路由撞名]]、[[sources/資安_CloudflareTurnstile防機器人驗證]]、[[sources/資安_X-Forwarded-For與IP次數限制]]
+- 整併與更新 sources（9）：[[sources/CSS_文字換行與斷字]]、[[sources/SEO_結構化資料與JSON-LD]]、[[sources/TS_設定與型別宣告技巧]]、[[sources/AI_MCP概念與工具整合]]、[[sources/HTML_屬性與常用字元]]、[[sources/安裝_本機開發工具清單]]、[[sources/React_useReducer]]、[[sources/快捷鍵_AI工具]]、[[sources/快捷鍵_終端機]]（移除 23 份舊碎片 source 頁並同步全庫 wikilink）
+- 新增 notes（4，經 `gn`／`study-sources`）：[[notes/ai/ai-agent-專案怎麼驗收-成功率-轉專人處理與交接標準]]、[[notes/aws/第一堂-aws-入門與帳戶管理-918上課]]、[[notes/aws/第二堂-iam-身份與權限管理-923上課]]、[[notes/設計/用-figma-打造絕佳-ui-ux]]
+- 同步來源路徑：批次更新 161 份既有 `wiki/` 頁面 frontmatter `sources` 對應整理後的 `raw/` 與 `raw/00-study-sources/` 路徑
+- 重點：完成 `raw/` 全面正規化與分類收斂後的知識庫同步，並將 `learning-notes` Skill 更名為 `study-sources`
+
+## [2027-01-02] ingest | raw/starter/ → wiki/sources/
+- 新增 sources（2）：[[sources/Starter_Android設計藍圖]]、[[sources/Starter_Nuxt與frontend工作流全貌]]
+- 更新：[[wiki/index]]
+- 重點：匯入 Android Starter 全貌設計藍圖與 Nuxt Starter／storycode-frontend 工作流全貌兩份起案與治理規格

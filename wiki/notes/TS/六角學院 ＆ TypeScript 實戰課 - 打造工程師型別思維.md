@@ -3,7 +3,7 @@ type: note
 author: ai
 tags: ["typescript/core", "typescript/generics", "typescript/utility-types", "typescript/vue", "typescript/tsconfig", "status/draft"]
 summary: "從型別推論、unknown、泛型與 Utility Types，建立 TypeScript 與 Vue 3 的工程師型別思維。"
-sources: ["raw/notes/TS/六角學院 ＆ TypeScript 實戰課 - 打造工程師型別思維.md"]
+sources: ["raw/00-study-sources/ts/六角學院-typescript-實戰課-打造工程師型別思維.pdf"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

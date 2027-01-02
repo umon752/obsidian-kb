@@ -3,7 +3,7 @@ type: entity
 author: ai
 tags: ["domain/devtools", "topic/docker", "status/draft"]
 summary: "以容器封裝應用程式與依賴，提供一致的開發、測試與部署環境"
-sources: ["raw/Docker.md"]
+sources: ["raw/devops/docker.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

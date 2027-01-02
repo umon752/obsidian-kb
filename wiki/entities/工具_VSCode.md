@@ -3,7 +3,7 @@ type: entity
 author: collaborative
 tags: ["domain/devtools", "topic/vscode", "status/draft"]
 summary: "Microsoft 開發的輕量程式碼編輯器，透過 Extensions 和 settings.json 高度可擴充，支援 MCP 整合"
-sources: ["raw/VS Code 2b3b9bff19ce80ccbc63de9ad1532196.md"]
+sources: ["raw/安裝/vs-code.md"]
 created: "2026-05-01"
 updated: "2026-05-01"
 ---

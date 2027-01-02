@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/javascript", "topic/object", "topic/copy", "status/draft"]
 summary: "比較 JavaScript 淺拷貝與深拷貝，並整理 JSON、structuredClone 與 WeakMap 實作差異"
-sources: ["raw/JS/kao-bei.md"]
+sources: ["raw/js/拷貝.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

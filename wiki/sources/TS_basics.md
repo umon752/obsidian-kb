@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/typescript", "topic/types", "topic/generics", "status/draft"]
 summary: "整理 TypeScript 基礎型別、type/interface、unknown、泛型、型別守衛、class 與 Utility Types"
-sources: ["raw/TS/ts.md"]
+sources: ["raw/ts/ts.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

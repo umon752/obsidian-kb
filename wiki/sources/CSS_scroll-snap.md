@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/scroll", "status/draft"]
 summary: "以 scroll-snap-type 與 scroll-snap-align 讓橫向捲動對齊指定子元素"
-sources: ["raw/CSS/scroll-snap-type-scroll-snap-align.md"]
+sources: ["raw/css/scroll-snap-type-scroll-snap-align.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

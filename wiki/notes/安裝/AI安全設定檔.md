@@ -3,7 +3,7 @@ type: note
 author: ai
 tags: ["ai/security", "ai/claudecode", "ai/cursor", "ai/codex", "workflow/permissions", "status/draft"]
 summary: "以預設限制、機密封鎖與高風險確認管理 Claude Code、Cursor 與 Codex 的安全邊界。"
-sources: ["raw/notes/安裝/AI安全設定檔.md"]
+sources: ["raw/00-study-sources/安裝/ai-安全設定檔.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

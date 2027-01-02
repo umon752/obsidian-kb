@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/vue", "topic/reactivity", "topic/performance", "status/draft"]
 summary: "以 effect、track、trigger 與依賴清理解析 Vue 3 響應式系統及其效能特性。"
-sources: ["raw/notes/Nuxt/深潛 Vue 3 響應式系統：解析依賴追蹤與效能設計.md"]
+sources: ["raw/00-study-sources/nuxt/深潛-vue-3-響應式系統-解析依賴追蹤與效能設計.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

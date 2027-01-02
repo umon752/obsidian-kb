@@ -3,7 +3,7 @@ type: concept
 author: collaborative
 tags: ["domain/ai", "domain/security", "topic/AI工具安全", "status/draft"]
 summary: "AI Coding Agent 的通用安全規範，涵蓋 allow/ask/deny 三層權限模型、敏感檔案封鎖與網路存取限制"
-sources: ["raw/AI 安全設定檔 334b9bff19ce80928529f7e31d9e2567.md"]
+sources: ["raw/安裝/ai-安全設定檔.md"]
 created: "2026-05-01"
 updated: "2026-05-01"
 ---

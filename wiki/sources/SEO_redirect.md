@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/seo", "topic/http", "topic/redirect", "status/draft"]
 summary: "整理常見 HTTP 狀態碼與 301、302、307、308 redirect 的選擇情境。"
-sources: ["raw/SEO/zhuan-zhi.md"]
+sources: ["raw/seo/轉址.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

@@ -3,7 +3,7 @@ type: guide
 author: collaborative
 tags: ["domain/devtools", "topic/git", "status/draft"]
 summary: "Git 全域設定步驟：設定 .gitconfig 的使用者資訊與常用 alias"
-sources: ["raw/Git 2b4b9bff19ce80279084d6fc40ae814e.md"]
+sources: ["raw/安裝/本機開發工具清單.md"]
 created: "2026-05-01"
 updated: "2026-05-01"
 ---

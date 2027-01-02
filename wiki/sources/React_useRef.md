@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/react", "topic/hooks", "topic/ref", "status/draft"]
 summary: "useRef 以持久 reference 保存資料或 DOM，不因 current 變更觸發重新渲染"
-sources: ["raw/React/useref.md"]
+sources: ["raw/react/useref.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

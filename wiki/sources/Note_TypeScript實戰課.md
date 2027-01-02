@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/typescript", "domain/vue", "topic/generics", "topic/utility-types", "status/draft"]
 summary: "整理 TypeScript 實戰課的型別推論、unknown、generics、Utility Types 與 Vue 整合。"
-sources: ["raw/notes/TS/六角學院 ＆ TypeScript 實戰課 - 打造工程師型別思維.md"]
+sources: ["raw/00-study-sources/ts/六角學院-typescript-實戰課-打造工程師型別思維.pdf"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

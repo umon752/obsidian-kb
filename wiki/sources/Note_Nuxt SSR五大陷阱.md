@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/nuxt", "topic/ssr", "topic/vue", "topic/axios", "status/draft"]
 summary: "整理 Nuxt SSR 中 HTML 輸出、async setup、Suspense、URL 與 singleton 的五個陷阱。"
-sources: ["raw/notes/Nuxt/從入門到被開除 90% 的前端工程師都寫錯的 SSR.md"]
+sources: ["raw/00-study-sources/nuxt/從入門到被開除-90-前端工程師都寫錯的-ssr.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

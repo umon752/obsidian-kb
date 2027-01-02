@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/page-lifecycle", "topic/browser-api", "status/draft"]
 summary: "整理 pageshow、pagehide、load、unload 與瀏覽器快取恢復時的頁面生命週期差異"
-sources: ["raw/JS/wang-ye-sheng-ming-zhou-qi.md"]
+sources: ["raw/js/網頁生命週期.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

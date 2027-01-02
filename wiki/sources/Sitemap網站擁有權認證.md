@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/seo", "topic/sitemap", "status/draft"]
 summary: "透過 FTP 部署 Sitemap 與 Google 網站擁有權認證，需修改 .htaccess 允許對應檔案存取"
-sources: ["raw/文件/Sitemap、網站擁有權認證/Sitemap、網站擁有權認證.md"]
+sources: ["raw/seo/sitemap-網站擁有權認證/sitemap-網站擁有權認證.md"]
 created: "2026-05-02"
 updated: "2026-05-02"
 ---

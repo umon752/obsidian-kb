@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/ai", "domain/security", "topic/claudecode", "topic/cursor", "topic/codex", "status/draft"]
 summary: "整理 Claude Code、Cursor 與 Codex 的安全規則、權限層級與機密資料防護。"
-sources: ["raw/notes/安裝/AI安全設定檔.md"]
+sources: ["raw/00-study-sources/安裝/ai-安全設定檔.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

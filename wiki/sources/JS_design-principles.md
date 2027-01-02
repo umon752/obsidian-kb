@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/javascript", "topic/design-principles", "topic/clean-code", "status/draft"]
 summary: "整理 YAGNI、Rule of Three、低耦合、關注點分離與檔案大小等程式設計原則"
-sources: ["raw/JS/she-ji-yuan-ze.md"]
+sources: ["raw/js/設計原則.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

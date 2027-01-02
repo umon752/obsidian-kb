@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/form", "status/draft"]
 summary: "CSS resize 控制使用者是否能拖曳調整元素尺寸"
-sources: ["raw/CSS/resize.md"]
+sources: ["raw/css/resize.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

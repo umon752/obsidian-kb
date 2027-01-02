@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/ai", "topic/cursor", "topic/memory-bank", "status/draft"]
 summary: "整理 Cursor Memory Bank 的官方規則、初始化更新指令與手動建立元件記憶的方法"
-sources: ["raw/AI/cursor-memory-bank.md"]
+sources: ["raw/ai/cursor-memory-bank.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

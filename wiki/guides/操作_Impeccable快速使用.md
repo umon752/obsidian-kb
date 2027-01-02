@@ -3,7 +3,7 @@ type: guide
 author: ai
 tags: ["domain/design", "domain/devtools", "topic/impeccable", "status/draft"]
 summary: "依序建立產品與設計脈絡，再選用 Impeccable 指令調整、檢討及驗收 UI"
-sources: ["raw/AI/impeccable-quick-guide.md"]
+sources: ["raw/ai/impeccable-快速使用指南.md"]
 created: "2026-09-28"
 updated: "2026-09-28"
 ---

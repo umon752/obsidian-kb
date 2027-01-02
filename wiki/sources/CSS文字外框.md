@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/文字排版", "status/draft"]
 summary: "CSS 文字外框三種實作方式：text-shadow 八方向陰影、webkit-text-stroke、搭配偽元素修補缺陷的比較"
-sources: ["raw/文件/CSS 文字外框.md"]
+sources: ["raw/css/css-文字外框.md"]
 created: "2026-05-02"
 updated: "2026-05-02"
 ---

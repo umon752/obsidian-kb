@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/javascript", "topic/event", "topic/browser-api", "status/draft"]
 summary: "整理事件捕獲、目標、冒泡、監聽選項、AbortController 與 CustomEvent"
-sources: ["raw/JS/shi-jian-event.md"]
+sources: ["raw/js/事件-event.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

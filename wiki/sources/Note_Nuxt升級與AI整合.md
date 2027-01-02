@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/nuxt", "domain/ai", "topic/vue", "topic/performance", "status/draft"]
 summary: "整理 Nuxt 升級、環境變數、效能優化、CSS 遷移與 Spec-Driven AI 開發經驗。"
-sources: ["raw/notes/Nuxt/關於我開發大人網站的那些大小事！從 Nuxt 的升級到 Ai 整合全記錄！.md"]
+sources: ["raw/00-study-sources/nuxt/關於我開發大人網站的那些大小事-從-nuxt-的升級到-ai-整合全記錄.pdf"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/nuxt", "topic/websocket", "topic/realtime", "topic/state-management", "status/draft"]
 summary: "整理多分頁 Socket 擁有者、K 線資料一致性與 refetch storm 防護策略。"
-sources: ["raw/notes/Nuxt/Socket 即時資料治理.md"]
+sources: ["raw/00-study-sources/nuxt/socket-即時資料治理.pdf"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

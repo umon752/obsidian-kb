@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/react", "topic/hooks", "topic/state", "status/draft"]
 summary: "整理 useState updater function、批次更新與 React 18 startTransition 的狀態優先序"
-sources: ["raw/React/usestate.md"]
+sources: ["raw/react/usestate.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

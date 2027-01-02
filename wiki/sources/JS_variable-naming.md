@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/javascript", "topic/naming", "topic/coding-style", "status/draft"]
 summary: "整理 JavaScript 變數合法命名規則與 camelCase、私有欄位、jQuery、Class、常數慣例"
-sources: ["raw/JS/bian-shu-ming-ming.md"]
+sources: ["raw/js/變數命名.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

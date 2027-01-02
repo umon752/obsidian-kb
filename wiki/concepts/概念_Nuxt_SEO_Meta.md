@@ -3,7 +3,7 @@ type: concept
 author: collaborative
 tags: ["domain/nuxt", "topic/seo", "topic/meta", "status/draft"]
 summary: "Nuxt3 的 useSeoMeta 與 useServerSeoMeta 比較，以及 SEO Meta 設定的最佳實踐"
-sources: ["raw/notes/Nuxt/Nuxt3 高效入門全攻略.pdf"]
+sources: ["raw/00-study-sources/nuxt/nuxt3-高效入門全攻略.pdf"]
 created: "2026-05-10"
 updated: "2026-05-10"
 ---
@@ -64,4 +64,4 @@ useServerSeoMeta({
 
 ## 相關來源
 - [[sources/Nuxt_robots-and-canonical]]
-- [[sources/SEO_JSON-LD]]
+- [[sources/SEO_結構化資料與JSON-LD]]

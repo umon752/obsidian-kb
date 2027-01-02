@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/react", "topic/tanstack", "topic/query", "status/draft"]
 summary: "整理 TanStack Query 快取、TanStack Router 路由形式、Virtual 與 schema 驅動表單方向"
-sources: ["raw/React/tanstack.md"]
+sources: ["raw/react/tanstack.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

@@ -3,7 +3,7 @@ type: note
 author: ai
 tags: ["vue/reactivity", "vue/effect", "data-structure/linked-list", "performance/subscription", "status/draft"]
 summary: "用 effect、track、trigger 與動態依賴清理理解 Vue 3 響應式更新及其效能成本。"
-sources: ["raw/notes/Nuxt/深潛 Vue 3 響應式系統：解析依賴追蹤與效能設計.md"]
+sources: ["raw/00-study-sources/nuxt/深潛-vue-3-響應式系統-解析依賴追蹤與效能設計.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

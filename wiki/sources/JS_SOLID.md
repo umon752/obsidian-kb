@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/javascript", "topic/solid", "topic/design-pattern", "status/draft"]
 summary: "整理 SOLID 五大原則與工廠、Singleton、Adapter、Decorator、Facade、Proxy 等設計模式"
-sources: ["raw/JS/wu-jian-dao-xiang-she-ji-solid.md"]
+sources: ["raw/js/物件導向設計-solid.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

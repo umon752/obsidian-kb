@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/typescript", "topic/migration", "topic/vite", "status/draft"]
 summary: "以 Vite 為例整理從 JavaScript 遷移 TypeScript 的套件、tsconfig、ESLint、checker 與 build 步驟"
-sources: ["raw/TS/js-sheng-ji-ts-fang-fa.md"]
+sources: ["raw/ts/js-升級-ts-方法.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

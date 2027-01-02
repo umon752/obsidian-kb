@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/css", "topic/color", "status/draft"]
 summary: "CSS oklch() 以感知較均勻的 OKLCH 色彩空間描述亮度、色度與色調"
-sources: ["raw/CSS/oklch.md"]
+sources: ["raw/css/oklch.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

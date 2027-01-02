@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/react", "topic/router", "topic/react-router", "status/draft"]
 summary: "以 React Router 建立 BrowserRouter、巢狀 Route、Outlet、動態參數與 query 搜尋頁"
-sources: ["raw/React/router.md"]
+sources: ["raw/react/router.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

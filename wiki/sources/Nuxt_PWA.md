@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/frontend", "topic/nuxt", "topic/pwa", "status/draft"]
 summary: "整理 PWA 的能力、manifest 設定與導入工具，說明其適用情境。"
-sources: ["raw/Nuxt/PWA.md"]
+sources: ["raw/nuxt/pwa.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

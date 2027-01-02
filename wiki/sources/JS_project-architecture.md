@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/architecture", "topic/monorepo", "topic/nx", "status/draft"]
 summary: "比較 Monolith、Multi Repository、Monorepo，並記錄 NX workspace 建立與 affected build 指令"
-sources: ["raw/JS/zhuan-an-guan-li-jia-gou.md"]
+sources: ["raw/js/專案管理架構.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

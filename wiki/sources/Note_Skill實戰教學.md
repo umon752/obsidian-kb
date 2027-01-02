@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/ai", "topic/skills", "topic/workflow", "status/draft"]
 summary: "整理建立與維護 AI skill 的漸進揭露、設計訊號與評估導向方法。"
-sources: ["raw/notes/AI/Skill 實戰教學，從製作到維護的完整指南.md"]
+sources: ["raw/00-study-sources/ai/skill-實戰教學-從製作到維護的完整指南.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

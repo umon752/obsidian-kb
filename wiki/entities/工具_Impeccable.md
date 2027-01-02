@@ -3,7 +3,7 @@ type: entity
 author: ai
 tags: ["domain/design", "domain/devtools", "topic/impeccable", "status/draft"]
 summary: "Impeccable 以 slash commands 協助整理產品與設計脈絡，並執行 UI 規劃、調整及檢查"
-sources: ["raw/AI/impeccable-quick-guide.md"]
+sources: ["raw/ai/impeccable-快速使用指南.md"]
 created: "2026-09-28"
 updated: "2026-09-28"
 ---

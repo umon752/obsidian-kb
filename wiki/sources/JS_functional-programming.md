@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/javascript", "topic/functional-programming", "topic/immutable", "status/draft"]
 summary: "整理函數式程式設計的純函數、不可變性、組合、函子、Monad 與 Ramda 概念"
-sources: ["raw/JS/han-shu-shi-cheng-shi-she-ji-functional-progra.md"]
+sources: ["raw/js/函數式程式設計-functional-programming.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

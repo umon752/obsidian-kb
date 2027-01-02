@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/nuxt", "topic/vue", "topic/ssr", "topic/typescript", "status/draft"]
 summary: "整理 Nuxt 3 的目錄、SSR、資料獲取、SEO、runtimeConfig、API 與部署要點。"
-sources: ["raw/notes/Nuxt/Nuxt3 高效入門全攻略.md"]
+sources: ["raw/00-study-sources/nuxt/nuxt3-高效入門全攻略.pdf"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

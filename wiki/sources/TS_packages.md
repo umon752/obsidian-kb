@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/typescript", "topic/packages", "topic/declaration", "status/draft"]
 summary: "沒有官方 TypeScript 型別的 JavaScript 套件，應優先尋找社群型別或自行建立 .d.ts 宣告"
-sources: ["raw/TS/ts-tao-jian.md"]
+sources: ["raw/ts/ts-套件.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

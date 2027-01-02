@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/react", "topic/hooks", "topic/ref", "status/draft"]
 summary: "以 useImperativeHandle 讓子元件對父層暴露受限的 ref API，而非直接暴露整個 DOM"
-sources: ["raw/React/useimperativehandle.md"]
+sources: ["raw/react/useimperativehandle.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---

@@ -3,7 +3,7 @@ type: source
 author: ai
 tags: ["domain/react", "topic/hooks", "topic/side-effect", "status/draft"]
 summary: "整理 useEffect 的執行時機、依賴陣列、清除副作用與閉包陷阱"
-sources: ["raw/React/useeffect.md"]
+sources: ["raw/react/useeffect.md"]
 created: "2026-08-13"
 updated: "2026-08-13"
 ---
