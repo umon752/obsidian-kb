@@ -160,6 +160,7 @@
 .gaio-chips {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin-bottom: 10px;
 }
@@ -178,6 +179,25 @@
   background: var(--interactive-accent);
   color: var(--text-on-accent);
   border-color: var(--interactive-accent);
+}
+
+.gaio-chip-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--background-modifier-border);
+  margin: 0 2px;
+}
+
+.gaio-chip-suite {
+  color: var(--gaio-suite-color);
+  border-color: color-mix(in srgb, var(--gaio-suite-color) 45%, transparent);
+  background: color-mix(in srgb, var(--gaio-suite-color) 10%, transparent);
+}
+
+.gaio-chip-suite.is-active {
+  background: var(--gaio-suite-color);
+  color: var(--text-on-accent);
+  border-color: var(--gaio-suite-color);
 }
 
 .gaio-result-count {
@@ -205,7 +225,7 @@
 .gaio-skill-top {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
 }
 
@@ -219,8 +239,11 @@
 
 .gaio-badges {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 4px;
   flex-shrink: 0;
+  max-width: 60%;
 }
 
 .gaio-badge {
@@ -229,7 +252,29 @@
   border-radius: 999px;
   border: 1px solid var(--background-modifier-border);
   color: var(--text-muted);
+  white-space: nowrap;
 }
+
+.gaio-badge-suite {
+  font-weight: 500;
+  height: auto;
+  line-height: 1.3;
+  cursor: pointer;
+  background: color-mix(in srgb, var(--gaio-suite-color) 12%, transparent);
+  color: var(--gaio-suite-color);
+  border-color: color-mix(in srgb, var(--gaio-suite-color) 45%, transparent);
+}
+
+.gaio-badge-suite:hover {
+  background: color-mix(in srgb, var(--gaio-suite-color) 22%, transparent);
+}
+
+.gaio-tone-blue { --gaio-suite-color: var(--color-blue); }
+.gaio-tone-purple { --gaio-suite-color: var(--color-purple); }
+.gaio-tone-cyan { --gaio-suite-color: var(--color-cyan); }
+.gaio-tone-pink { --gaio-suite-color: var(--color-pink); }
+.gaio-tone-yellow { --gaio-suite-color: var(--color-yellow); }
+.gaio-tone-red { --gaio-suite-color: var(--color-red); }
 
 .gaio-badge-ok {
   color: var(--color-green);
@@ -256,6 +301,15 @@
   color: var(--text-muted);
   margin-top: auto;
   padding-top: 4px;
+}
+
+.gaio-source-link {
+  color: var(--link-external-color, var(--text-accent));
+  text-decoration: none;
+}
+
+.gaio-source-link:hover {
+  text-decoration: underline;
 }
 
 .gaio-config-grid {

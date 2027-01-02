@@ -13,10 +13,95 @@ const REVIEW_AGENTS = [
 ];
 const TERMINAL_VIEW = 'terminal:terminal';
 
+const GENERIC_REPO_NAMES = new Set([
+  'skill',
+  'skills',
+  'agent-skill',
+  'agent-skills',
+  'agent_skill',
+  'agent_skills',
+  'plugin',
+  'plugins',
+  'claude-skills',
+  'codex-skills',
+]);
+const SUITE_TONES = ['blue', 'purple', 'cyan', 'pink', 'yellow', 'red'];
+
+function extractRepoSource(source) {
+  const m = source.trim().match(/^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/);
+  return m ? { full: `${m[1]}/${m[2]}`, owner: m[1], repo: m[2] } : null;
+}
+
+function resolveSourceLink(source) {
+  const trimmed = source.trim();
+  const mdLink = trimmed.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+  if (mdLink) return { text: mdLink[1], url: mdLink[2] };
+  if (/^https?:\/\/\S+$/.test(trimmed)) return { text: trimmed, url: trimmed };
+  const repo = extractRepoSource(trimmed);
+  if (repo) return { text: repo.full, url: `https://github.com/${repo.full}` };
+  return null;
+}
+
+function repoSuiteLabel(owner, repo) {
+  return GENERIC_REPO_NAMES.has(repo.toLowerCase()) ? owner : repo;
+}
+
+// 依來源 repo（owner/repo）或同系列前綴，辨識數量 >= 2 的同類型 Skills 標籤。
+function buildSuiteMap(skills) {
+  const repoCounts = new Map();
+  for (const s of skills) {
+    const repo = extractRepoSource(s.source);
+    if (repo) {
+      repoCounts.set(repo.full, (repoCounts.get(repo.full) || 0) + 1);
+    }
+  }
+
+  const assigned = new Map();
+  const labelCounts = new Map();
+  for (const s of skills) {
+    let suite = null;
+    const repo = extractRepoSource(s.source);
+    if (repo && (repoCounts.get(repo.full) || 0) >= 2) {
+      suite = { label: repoSuiteLabel(repo.owner, repo.repo), source: repo.full };
+    } else if (/^storycode-/i.test(s.name)) {
+      suite = { label: 'STORYCODE', source: 'STORYCODE 系列' };
+    } else if (/^homepage-proposal-/i.test(s.name)) {
+      suite = { label: '首頁提案', source: '本機自訂首頁提案 Skills' };
+    }
+
+    if (suite) {
+      assigned.set(s.name, suite);
+      labelCounts.set(suite.label, (labelCounts.get(suite.label) || 0) + 1);
+    }
+  }
+
+  const validLabels = Array.from(labelCounts.entries())
+    .filter(([, count]) => count >= 2)
+    .map(([label]) => label)
+    .sort((a, b) => a.localeCompare(b));
+  const toneByLabel = new Map(
+    validLabels.map((label, idx) => [label, SUITE_TONES[idx % SUITE_TONES.length]])
+  );
+
+  const result = new Map();
+  for (const [name, suite] of assigned.entries()) {
+    const count = labelCounts.get(suite.label) || 0;
+    if (count >= 2) {
+      result.set(name, {
+        label: suite.label,
+        source: suite.source,
+        count,
+        tone: toneByLabel.get(suite.label),
+      });
+    }
+  }
+  return result;
+}
+
 // 終端機啟動後執行的指令。Obsidian 重開時會還原終端機分頁並重跑同一段指令，
 // 所以用一次性的標記檔：刪得掉才啟動 AI，否則只開一般終端機。
 function reviewScript(agent, skill, ticket) {
-  const prompt = `健檢 ${skill}（依 ~/.agents/skills/storycode-skill-review/SKILL.md 的流程）`;
+  const prompt = `健檢 ${skill}（依 ~/.agents/skills/skill-review/SKILL.md 的流程）`;
   return `if rm '${ticket}' 2>/dev/null; then ${agent.command} ${agent.args}'${prompt}'; fi; exec /bin/zsh -il`;
 }
 
@@ -157,6 +242,7 @@ class GlobalAiOverviewView extends ItemView {
     this.searchQuery = '';
     this.filterMode = 'all';
     this.groupFilter = 'all';
+    this.suiteFilter = 'all';
     this.data = null;
   }
 
@@ -300,17 +386,39 @@ class GlobalAiOverviewView extends ItemView {
     const listWrap = panel.createDiv({ cls: 'gaio-skill-list' });
     const countLabel = panel.createDiv({ cls: 'gaio-result-count' });
     panel.insertBefore(countLabel, listWrap);
+    const suiteMap = buildSuiteMap(skills);
+    const suiteSummary = new Map();
+    for (const info of suiteMap.values()) {
+      if (!suiteSummary.has(info.label)) suiteSummary.set(info.label, info);
+    }
+    const suiteList = Array.from(suiteSummary.values()).sort(
+      (a, b) => b.count - a.count || a.label.localeCompare(b.label)
+    );
+    if (this.suiteFilter !== 'all' && !suiteSummary.has(this.suiteFilter)) {
+      this.suiteFilter = 'all';
+    }
+
+    const syncChipStates = () => {
+      chips.querySelectorAll('.gaio-chip-mode').forEach((el) => {
+        el.toggleClass('is-active', el.dataset.mode === this.filterMode);
+      });
+      chips.querySelectorAll('.gaio-chip-suite').forEach((el) => {
+        el.toggleClass('is-active', el.dataset.suite === this.suiteFilter);
+      });
+    };
 
     const updateList = () => {
       listWrap.empty();
       const q = this.searchQuery.trim().toLowerCase();
       const filtered = skills.filter((s) => {
+        const suite = suiteMap.get(s.name);
         if (this.filterMode === 'claude' && !s.claudeSynced) return false;
         if (this.filterMode === 'not-claude' && (s.claudeSynced || s.scope === 'Codex 專用')) return false;
         if (this.filterMode === 'codex-only' && s.scope !== 'Codex 專用') return false;
         if (this.groupFilter !== 'all' && s.group !== this.groupFilter) return false;
+        if (this.suiteFilter !== 'all' && (!suite || suite.label !== this.suiteFilter)) return false;
         if (q) {
-          const hay = `${s.name} ${s.purpose} ${s.group} ${s.source}`.toLowerCase();
+          const hay = `${s.name} ${s.purpose} ${s.group} ${s.source} ${suite ? suite.label : ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -325,6 +433,19 @@ class GlobalAiOverviewView extends ItemView {
         const top = row.createDiv({ cls: 'gaio-skill-top' });
         top.createEl('code', { cls: 'gaio-skill-name', text: s.name });
         const badges = top.createDiv({ cls: 'gaio-badges' });
+        const suite = suiteMap.get(s.name);
+        if (suite) {
+          const suiteBadge = badges.createEl('button', {
+            cls: `gaio-badge gaio-badge-suite gaio-tone-${suite.tone}`,
+            text: suite.label,
+            attr: { type: 'button', title: `點擊篩選：${suite.source}（共 ${suite.count} 個）` },
+          });
+          suiteBadge.addEventListener('click', () => {
+            this.suiteFilter = this.suiteFilter === suite.label ? 'all' : suite.label;
+            syncChipStates();
+            updateList();
+          });
+        }
         if (s.scope === 'Codex 專用') {
           badges.createSpan({ cls: 'gaio-badge gaio-badge-warn', text: 'Codex 專用' });
         } else if (s.claudeSynced) {
@@ -335,7 +456,22 @@ class GlobalAiOverviewView extends ItemView {
         row.createDiv({ cls: 'gaio-skill-purpose', text: s.purpose });
         const foot = row.createDiv({ cls: 'gaio-skill-foot' });
         foot.createSpan({ text: `分類：${s.group}` });
-        foot.createSpan({ text: `來源：${s.source}` });
+        const sourceWrap = foot.createSpan({ text: '來源：' });
+        const sourceLink = resolveSourceLink(s.source);
+        if (sourceLink) {
+          sourceWrap.createEl('a', {
+            cls: 'gaio-source-link external-link',
+            text: sourceLink.text,
+            attr: {
+              href: sourceLink.url,
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              title: sourceLink.url,
+            },
+          });
+        } else {
+          sourceWrap.appendText(s.source);
+        }
         if (this.plugin.canReview(s.name)) {
           const review = foot.createEl('button', { cls: 'gaio-btn gaio-review', text: '健檢' });
           review.setAttr('aria-label', `選擇 AI 健檢 ${s.name}`);
@@ -346,15 +482,33 @@ class GlobalAiOverviewView extends ItemView {
 
     for (const f of filterDefs) {
       const chip = chips.createEl('button', {
-        cls: `gaio-chip${this.filterMode === f.id ? ' is-active' : ''}`,
+        cls: `gaio-chip gaio-chip-mode${this.filterMode === f.id ? ' is-active' : ''}`,
         text: f.label,
       });
+      chip.dataset.mode = f.id;
       chip.addEventListener('click', () => {
         this.filterMode = f.id;
-        chips.querySelectorAll('.gaio-chip').forEach((el) => el.removeClass('is-active'));
-        chip.addClass('is-active');
+        if (f.id === 'all') this.suiteFilter = 'all';
+        syncChipStates();
         updateList();
       });
+    }
+
+    if (suiteList.length > 0) {
+      chips.createSpan({ cls: 'gaio-chip-sep', attr: { 'aria-hidden': 'true' } });
+      for (const suite of suiteList) {
+        const chip = chips.createEl('button', {
+          cls: `gaio-chip gaio-chip-suite gaio-tone-${suite.tone}${this.suiteFilter === suite.label ? ' is-active' : ''}`,
+          text: `${suite.label} (${suite.count})`,
+          attr: { title: `來源：${suite.source}` },
+        });
+        chip.dataset.suite = suite.label;
+        chip.addEventListener('click', () => {
+          this.suiteFilter = this.suiteFilter === suite.label ? 'all' : suite.label;
+          syncChipStates();
+          updateList();
+        });
+      }
     }
 
     search.addEventListener('input', () => {
@@ -523,8 +677,8 @@ module.exports = class GlobalAiOverviewPlugin extends Plugin {
       const os = require('os');
       const path = require('path');
       const cwd = path.join(os.homedir(), '.agents');
-      if (!fs.existsSync(path.join(cwd, 'skills/storycode-skill-review/SKILL.md'))) {
-        new Notice('找不到 storycode-skill-review，請先更新 ~/.agents');
+      if (!fs.existsSync(path.join(cwd, 'skills/skill-review/SKILL.md'))) {
+        new Notice('找不到 skill-review，請先更新 ~/.agents');
         return;
       }
       const ticket = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'skill-review-')), 'run');
