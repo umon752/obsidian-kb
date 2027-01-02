@@ -5,29 +5,29 @@ tags: ["domain/ai", "topic/global-config", "status/stable"]
 summary: "整理 ~/.agents 共用 AI 設定、Skills、Rules、非機密 Config 與同步腳本總覽"
 sources: ["~/.agents/SETUP.md", "~/.agents/SKILLS.md", "~/.agents/DOCS.md"]
 created: "2026-12-26"
-updated: "2026-12-31"
-agents_commit: "7ae1277"
-agents_commit_date: "2026-12-31"
-skills_total: 79
-skills_shared: 77
-skills_claude_synced: 62
+updated: "2027-01-02"
+agents_commit: "85d4051"
+agents_commit_date: "2027-01-02"
+skills_total: 84
+skills_shared: 82
+skills_claude_synced: 67
 skills_codex_only: 2
 ---
 
 # Global AI 設定總覽
 
-> 自動從 `~/.agents/` 同步產生（來源 commit：`7ae1277`／`2026-12-31`）。此頁為給人查閱的清單總覽，豁免 `schema.md` 單頁 1000 字拆頁限制。
+> 自動從 `~/.agents/` 同步產生（來源 commit：`85d4051`／`2027-01-02`）。此頁為給人查閱的清單總覽，豁免 `schema.md` 單頁 1000 字拆頁限制。
 > 要手動重新同步，執行：`python3 ~/.agents/scripts/sync_kb_overview.py`
 
 ## 總覽統計
 
 | 項目 | 數量 | 說明 |
 | --- | ---: | --- |
-| Skills 總數 | 79 | 共用 77 個、Codex 專用 2 個 |
-| Claude 白名單同步 | 62 | 依 `claude-skills.json` 連結至 `~/.claude/skills/` |
+| Skills 總數 | 84 | 共用 82 個、Codex 專用 2 個 |
+| Claude 白名單同步 | 67 | 依 `claude-skills.json` 連結至 `~/.claude/skills/` |
 | 共用文件 (`docs/`) | 6 | 登錄於 `~/.agents/DOCS.md` |
 | Codex Profiles / Rules | 3 / 1 | 位於 `codex/profiles/` 與 `codex/rules/` |
-| Claude Hooks / Mods / Rules | 2 / 3 / 1 | 位於 `claude/` |
+| Claude Hooks / Mods / Rules | 2 / 1 / 1 | 位於 `claude/` |
 | Herdr 範本 | 2 | 位於 `herdr/templates/` |
 
 ## 整體架構與同步機制
@@ -56,7 +56,7 @@ skills_codex_only: 2
 | --- | --- |
 | Claude Rules | `context7.md` |
 | Claude Hooks | `check-commit-msg.py`, `check-skill-files.py` |
-| Claude Mods | `handoff-button`, `skill-sync-guard`, `usage-band` |
+| Claude Mods | `skill-sync-guard` |
 | Codex Rules | `00-team-baseline.rules` |
 | Codex Profiles | `edit-with-network.config.toml`, `edit.config.toml`, `image-creator.config.toml` |
 | Herdr Templates | `image-creator-gemini.md`, `image-creator.md` |
@@ -111,7 +111,8 @@ skills_codex_only: 2
 | `storycode-listing-publish` | 本機自訂工具 Skills | 共用 | 是 | 本機自訂 | 讀取 storycode-listing-prep 產出的 `listing.json` 與圖片，以 Playwright 將商品以停用狀態上架到 STORYCODE CMS 後台。 |
 | `storycode-diff-verify` | 本機自訂工具 Skills | 共用 | 是 | 本機自訂 | 針對未 commit 工作區、分支或單筆 commit 執行純 Diff 範圍審計、反例防假通過檢查與乾淨 Context／跨模型獨立雙軸 Review。 |
 | `storycode-tech-inventory` | 本機自訂工具 Skills | 共用 | 是 | 本機自訂 | 專案完成後逐頁盤點功能、實作方式與程式碼位置，整理機制速查表、可以移除的未使用項目與常見問答，產出 HTML 與 Markdown；掃描、試刪與檢查由內附腳本執行。 |
-| `storycode-skill-review` | 本機自訂工具 Skills | 共用 | 是 | 本機自訂 | 健檢單一 Skill 的內容，找出可改用程式、模型已不需要、互相矛盾或過長的段落；使用者選擇後才修改，並比較新舊版結果。掃描由內附腳本執行。 |
+| `skill-review` | 本機自訂工具 Skills | 共用 | 是 | 本機自訂 | 健檢單一 Skill 的內容，找出可改用程式、模型已不需要、互相矛盾或過長的段落；使用者選擇後才修改，並比較新舊版結果。掃描由內附腳本執行。 |
+| `storycode-daily-report` | 本機自訂工具 Skills | 共用 | 是 | 本機自訂 | 從當天的 Claude Code、Codex、Antigravity 對話整理日報草稿，經使用者確認後以瀏覽器操作工具填進 Lark Base「述碼每日進度回報」。 |
 | `find-docs` | 來源未記錄 | 共用 | 是 | 原始來源尚未確認 | 使用 Context7 CLI 查詢程式庫、框架、SDK、API、CLI 與雲端服務的最新文件。 |
 | `scrollytelling` | 來源未記錄 | 共用 | 是 | 原始來源尚未確認 | 規劃與實作捲動敘事、固定區塊、漸進揭露及捲動連動動畫。 |
 | `homepage-proposal-evolve` | 本機自訂首頁提案 Skills | 共用 | 是 | 本機自訂 | 以既有網站為品牌基準，規劃並製作新版首頁提案。 |
@@ -122,6 +123,10 @@ skills_codex_only: 2
 | `storycode-test-report` | 本機自訂網站與 App 測試 Skills | 共用 | 是 | 本機自訂；範本由使用者提供 | 依規格擬定測試案例，確認後自動測試網站前後台與 iOS／Android App，並依「測試案例報告」範本產出 docx，可另產 HTML 報告，也能補測或回歸測試。 |
 | `storycode-transcribe` | 本機自訂轉錄與線稿 Skills | 共用 | 是 | 本機自訂；依使用者需求建立 | 直接呼叫本機轉錄工具，保存完整逐字稿、時間碼與待複聽項目。 |
 | `storycode-wireframe` | 本機自訂轉錄與線稿 Skills | 共用 | 是 | 本機自訂；模板由使用者提供 | 依固定提示整理完整會議記錄，比對報價與需求，再依原皇模板產出可點擊線稿。 |
+| `correct` | cursor/plugins | 共用 | 是 | cursor/plugins | 盤點專案中代理重複犯的錯，依序從架構、型別、lint、測試根治並維護規則對照表，供 `/correct` 觸發。 |
+| `in-your-own-words` | cursor/plugins | 共用 | 是 | cursor/plugins | 用自己的話重述對使用者目標與待解決問題的理解，供 `/in-your-own-words` 觸發確認共識。 |
+| `no-prose` | cursor/plugins | 共用 | 是 | cursor/plugins | 稽核 `AGENTS.md`、`CLAUDE.md` 與 Skill 文件，刪除重複程式碼的文字並改為可執行檢查，供 `/no-prose` 觸發。 |
+| `principle-encode-lessons-in-structure` | cursor/plugins | 共用 | 是 | cursor/plugins | 重複寫第二次規則或反覆糾正時，將教訓編碼成 lint、型別、檢查或腳本而非堆疊文字。 |
 | `answer-me-with-html` | doggy8088/answer-me-with-html | 共用 | 是 | doggy8088/answer-me-with-html | 將較複雜的解說整理成單頁 HTML 視覺說明，也提供設定、清理與更新命令。 |
 | `machine` | AirsupHQ/machine-skill | 共用 | 是 | AirsupHQ/machine-skill | 依機器描述製作具互動 3D 模型、物理模擬與影片的單頁作品。 |
 | `anatomy` | wheresryan22/anatomy | 共用 | 是 | wheresryan22/anatomy | 以精細等角 SVG／WebGL 圖解技術概念，並支援互動、列印與發布。 |
