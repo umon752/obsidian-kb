@@ -40,4 +40,15 @@ case 'increment':
 |    state   <br> |                                 當前的狀態（由 reducer 計算而來）   <br> |
 | dispatch   <br> |                         一個函式，用來送出 action 給 reducer 處理   <br> |
 
-`dispatch` 就是 `useReducer` 的「觸發器」，只有透過它，你才能讓 reducer 執行、更新狀態。   
+`dispatch` 就是 `useReducer` 的「觸發器」，只有透過它，你才能讓 reducer 執行、更新狀態。
+
+---
+
+## dispatch (派發)   
+任務派發，「我只送出任務，不管怎麼處理」的做法，就是一種「中介者模式」，讓程式架構更清晰、鬆耦合、更好維護。   
+   
+範例：   
+```
+dispatch({ type: 'INCREMENT' });
+
+```

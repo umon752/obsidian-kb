@@ -56,15 +56,15 @@ schema.md   ← AI 的操作說明書
 
 ### 產出學習單
 
-把影片逐字稿或學習文字檔放進 `raw/notes/` 對應的子資料夾，再執行（或直接說「產出筆記」、「生筆記」）：
+把影片逐字稿或學習文字檔放進 `raw/00-study-sources/` 對應的子資料夾，再執行（或直接說「產出筆記」、「生筆記」）：
 
 ```
-gn notes                        # 批次處理整個 raw/notes/
-gn notes <子路徑>/              # 批次處理指定子資料夾
-gn notes <子路徑>/<標題>.md     # 只處理單一檔案
+gn                              # 批次處理整個 raw/00-study-sources/（亦相容 gn notes）
+gn <子路徑>/                    # 批次處理指定子資料夾
+gn <子路徑>/<標題>.md           # 只處理單一檔案
 ```
 
-Agent 會讀取 `.github/skills/learning-notes/references/template.md` 作為結構範本，依照素材提煉出包含**摘要、核心概念、實作步驟**的學習單，存放至 `wiki/notes/<子路徑>/<標題>.md`（路徑與 `raw/notes/` 對應）。
+Agent 會讀取 `.github/skills/study-sources/references/template.md` 作為結構範本，依照素材提煉出包含**摘要、核心概念、實作步驟**的學習單，存放至 `wiki/notes/<子路徑>/<標題>.md`（路徑與 `raw/00-study-sources/` 對應）。
 
 | 狀態                                | 行為                         |
 | ----------------------------------- | ---------------------------- |
@@ -78,7 +78,7 @@ Agent 會讀取 `.github/skills/learning-notes/references/template.md` 作為結
 
 ```mermaid
 flowchart LR
-    RAW["raw/ 素材"] --> LN["learning-notes\n提煉文字筆記"]
+    RAW["raw/ 素材"] --> LN["study-sources\n提煉文字筆記"]
     LN --> NOTES[("wiki/notes/")]
     NOTES --> VK["visual-knowledge\n逐步圖解 HTML"]
     VK --> ST["socratic-tutor\n診斷與反問"]

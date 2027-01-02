@@ -31,9 +31,9 @@ tags:
 ```
 obsidian-kb/
 ├── raw/                     # 原始素材（PDF、網頁 md、圖片），唯讀
-│   ├── notes/               # 學習知識素材（影片逐字稿、筆記文字檔）
+│   ├── 00-study-sources/    # 學習知識素材（影片逐字稿、課程 PDF、筆記文字檔）
 │   │   └── <子路徑>/<標題>.md
-│   ├── <其他子資料夾>/      # 依主題分類的一般素材
+│   ├── <其他子資料夾>/      # 依主題分類的一般素材（中文保留中文、英文小寫 kebab-case）
 │   │   └── assets/<筆記名>/# 該筆記的附圖（由插件自動管理）
 │   └── ...
 ├── wiki/                    # LLM 全權維護
@@ -43,7 +43,7 @@ obsidian-kb/
 │   ├── guides/              # 設定、操作、工具使用步驟頁
 │   ├── comparisons/         # 比較分析頁
 │   ├── overview/            # 主題總覽、綜述頁
-│   ├── notes/               # 學習單（路徑鏡像 raw/notes/）
+│   ├── notes/               # 學習單（路徑鏡像 raw/00-study-sources/）
 │   │   └── <子路徑>/<標題>.md
 │   ├── queries/             # 值得保存的問答與分析
 │   ├── index.md             # 全 Wiki 目錄（可用 Obsidian 視圖替代）
@@ -325,7 +325,7 @@ updated: "YYYY-MM-DD"
 ---
 
 ### 4.8 Note（學習單）
-路徑：`wiki/notes/<子路徑>/<標題>.md`（鏡像 `raw/notes/` 的子路徑）
+路徑：`wiki/notes/<子路徑>/<標題>.md`（鏡像 `raw/00-study-sources/` 的子路徑）
 
 ```markdown
 ---
@@ -333,7 +333,7 @@ type: note
 author: ai
 tags: ["domain/xxx", "topic/yyy", "status/draft"]
 summary: ""
-sources: ["raw/notes/<子路徑>/<標題>.md"]
+sources: ["raw/00-study-sources/<子路徑>/<標題>.md"]
 created: "YYYY-MM-DD"
 updated: "YYYY-MM-DD"
 ---
@@ -354,7 +354,7 @@ updated: "YYYY-MM-DD"
 - [[guides/設定_xxx]]
 ```
 
-> Template 位置：`.github/skills/learning-notes/references/template.md`
+> Template 位置：`.github/skills/study-sources/references/template.md`
 
 ---
 
@@ -402,13 +402,13 @@ updated: "YYYY-MM-DD"
 
 ### 5.3 Note（產出學習單）
 
-> 詳細工作流程由 **learning-notes skill** 處理（`.github/skills/learning-notes/SKILL.md`）。
+> 詳細工作流程由 **study-sources skill** 處理（`.github/skills/study-sources/SKILL.md`）。
 
-觸發指令：`gn notes`、`gn notes <子路徑>/`、`gn notes <子路徑>/<標題>.md`，或使用者提到「產出筆記」、「建立筆記」、「生筆記」、「create notes」、「generate notes」
+觸發指令：句首獨立的 `gn`、`gn <子路徑>/`、`gn <子路徑>/<標題>.md`（向下相容 `gn notes`），或使用者提到「產出筆記」、「建立筆記」、「生筆記」、「create notes」、「generate notes」
 
-- 素材來源：`raw/notes/<子路徑>/<標題>.md`
-- template：`.github/skills/learning-notes/references/template.md`
-- 輸出路徑：`wiki/notes/<子路徑>/<標題>.md`（鏡像 `raw/notes/` 結構）
+- 素材來源：`raw/00-study-sources/<子路徑>/<標題>.md`
+- template：`.github/skills/study-sources/references/template.md`
+- 輸出路徑：`wiki/notes/<子路徑>/<標題>.md`（鏡像 `raw/00-study-sources/` 結構）
 - 完成後更新 `wiki/index.md` 並在 `wiki/log.md` 追加紀錄
 
 ---
@@ -488,7 +488,7 @@ updated: "YYYY-MM-DD"
 
 > 搭配全域 `~/.agents/skills/` 中的 **visual-knowledge** 與 **socratic-tutor** 使用，不需複製到專案 `.agents/skills/`。
 
-標準學習閉環：**`learning-notes` 整理 → `visual-knowledge` 看懂圖解 → `socratic-tutor` 診斷反問 → 狀態存回 `wiki/`**。
+標準學習閉環：**`study-sources` 整理 → `visual-knowledge` 看懂圖解 → `socratic-tutor` 診斷反問 → 狀態存回 `wiki/`**。
 
 1. **看懂原理（`visual-knowledge`）**：遇到難懂的概念或流程時，明確呼叫 `visual-knowledge` 產出可逐步操作的 HTML 圖解；由使用者決定是否按按鈕「收藏到知識庫」。
 2. **檢驗掌握（`socratic-tutor`）**：使用 `teach me` / `quiz me` / `drill me` 等指令啟動時，優先指定讀取 `wiki/`（必要時含 `raw/`）目標頁面作為出題與診斷範圍，避免泛泛考通識。

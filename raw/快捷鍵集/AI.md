@@ -58,3 +58,10 @@
 | `/vim` | ✅ | ✅ | 啟用 vim 模式（若 CLI 支援） |
 | `/agents` | ❌ | ✅ | Claude 的 sub-agent 管理（`/agents create/list/run/...`） |
 | `/hooks` | ❌ | ✅ | Claude 的 hooks 指令（自動化 / 通知 hook） |
+
+---
+
+## Codex 常用
+
+### Homebrew
+更新版本：brew upgrade codex
