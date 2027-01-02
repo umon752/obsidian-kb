@@ -384,3 +384,37 @@
   height: auto;
   font-size: 1em;
 }
+
+.gaio-mech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 10px;
+}
+
+.gaio-mech-card {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gaio-mech-title {
+  font-size: 0.92em;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.gaio-mech-trigger {
+  font-size: 0.78em;
+  color: var(--interactive-accent);
+  line-height: 1.4;
+}
+
+.gaio-mech-detail {
+  font-size: 0.83em;
+  color: var(--text-muted);
+  line-height: 1.5;
+}

@@ -174,11 +174,24 @@ function parseOverview(content) {
   const { meta, body } = parseFrontmatter(content);
 
   const archSection = getSection(body, '整體架構與同步機制');
-  const archBullets = archSection
+  const archIntro = archSection.split(/^###\s+/m)[0] || '';
+  const archBullets = archIntro
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter((l) => l.startsWith('- '))
     .map((l) => l.slice(2));
+  const dirOverview = parseTableRows(getSubSection(archSection, '目錄全貌與責任分工')).map((r) => ({
+    path: unescapeCell(r[0] || ''),
+    role: unescapeCell(r[1] || ''),
+    deploy: unescapeCell(r[2] || ''),
+  }));
+  const mechanisms = parseTableRows(getSubSection(archSection, '核心安全、審查與自動化機制')).map(
+    (r) => ({
+      name: unescapeCell(r[0] || ''),
+      trigger: unescapeCell(r[1] || ''),
+      detail: unescapeCell(r[2] || ''),
+    })
+  );
 
   const rulesSection = getSection(body, 'Rules 與共用文件');
   const docs = parseTableRows(getSubSection(rulesSection, '共用規範與文件 (`~/.agents/docs/`)')).map(
@@ -217,6 +230,30 @@ function parseOverview(content) {
     (r) => ({ name: unescapeCell(r[0] || ''), desc: unescapeCell(r[1] || '') })
   );
 
+  const intructionDocs = parseTableRows(
+    getSection(body, '流程與說明文件 (`~/.agents/intruction/`)')
+  ).map((r) => ({
+    name: unescapeCell(r[0] || ''),
+    kind: unescapeCell(r[1] || ''),
+    desc: unescapeCell(r[2] || ''),
+  }));
+
+  const herdrItems = parseTableRows(
+    getSection(body, 'Herdr 範本與客製化 (`~/.agents/herdr/`)')
+  ).map((r) => ({
+    category: unescapeCell(r[0] || ''),
+    name: unescapeCell(r[1] || ''),
+    target: unescapeCell(r[2] || ''),
+    desc: unescapeCell(r[3] || ''),
+  }));
+
+  const sandboxItems = parseTableRows(
+    getSection(body, '專案隔離沙盒範本 (`~/.agents/sandbox-template/`)')
+  ).map((r) => ({
+    name: unescapeCell(r[0] || ''),
+    desc: unescapeCell(r[1] || ''),
+  }));
+
   const manualRaw = getSection(body, '人工備註')
     .replace(/<!--\s*MANUAL-NOTES-(START|END)\s*-->/g, '')
     .trim();
@@ -224,12 +261,17 @@ function parseOverview(content) {
   return {
     meta,
     archBullets,
+    dirOverview,
+    mechanisms,
     docs,
     toolItems,
     claudeConfig,
     codexConfig,
     skills,
     scripts,
+    intructionDocs,
+    herdrItems,
+    sandboxItems,
     manualRaw,
   };
 }
@@ -282,8 +324,22 @@ class GlobalAiOverviewView extends ItemView {
     root.addClass('gaio-root');
 
     if (!this.data) return;
-    const { meta, skills, docs, scripts, claudeConfig, codexConfig, toolItems, archBullets, manualRaw } =
-      this.data;
+    const {
+      meta,
+      skills,
+      docs,
+      scripts,
+      intructionDocs,
+      herdrItems,
+      sandboxItems,
+      claudeConfig,
+      codexConfig,
+      toolItems,
+      archBullets,
+      dirOverview,
+      mechanisms,
+      manualRaw,
+    } = this.data;
 
     // Header
     const header = root.createDiv({ cls: 'gaio-header' });
@@ -316,10 +372,10 @@ class GlobalAiOverviewView extends ItemView {
     const codexOnlyCount = skills.filter((s) => s.scope === 'Codex 專用').length;
 
     const kpis = [
-      { label: 'Skills 總數', value: String(skills.length), sub: `共用 ${sharedCount}` },
+      { label: 'Skills 總數', value: String(skills.length), sub: `共用 ${sharedCount} · Codex ${codexOnlyCount}` },
       { label: 'Claude 白名單同步', value: String(claudeSyncedCount), sub: 'claude-skills.json' },
-      { label: 'Codex 專用 Skills', value: String(codexOnlyCount), sub: 'codex/skills/' },
-      { label: '共用文件 docs/', value: String(docs.length), sub: 'DOCS.md' },
+      { label: '文件與流程圖', value: String(docs.length + intructionDocs.length), sub: 'docs/ + intruction/' },
+      { label: 'Herdr 與沙盒範本', value: String(herdrItems.length + sandboxItems.length), sub: 'herdr/ + sandbox-template/' },
       { label: '自動化腳本', value: String(scripts.length), sub: 'scripts/' },
     ];
     for (const kpi of kpis) {
@@ -331,11 +387,13 @@ class GlobalAiOverviewView extends ItemView {
 
     // Tabs
     const tabsBar = root.createDiv({ cls: 'gaio-tabs' });
+    const docsTotal =
+      docs.length + intructionDocs.length + herdrItems.length + sandboxItems.length + scripts.length;
     const tabDefs = [
       { id: 'skills', label: `Skills (${skills.length})` },
       { id: 'config', label: 'Config 與 Rules' },
-      { id: 'docs', label: `文件與腳本 (${docs.length + scripts.length})` },
-      { id: 'arch', label: '架構與備註' },
+      { id: 'docs', label: `文件、範本與腳本 (${docsTotal})` },
+      { id: 'arch', label: '架構與機制' },
     ];
     for (const t of tabDefs) {
       const btn = tabsBar.createEl('button', {
@@ -354,9 +412,9 @@ class GlobalAiOverviewView extends ItemView {
     } else if (this.activeTab === 'config') {
       this.renderConfigTab(panel, claudeConfig, codexConfig, toolItems);
     } else if (this.activeTab === 'docs') {
-      this.renderDocsTab(panel, docs, scripts);
+      this.renderDocsTab(panel, docs, intructionDocs, herdrItems, sandboxItems, scripts);
     } else {
-      this.renderArchTab(panel, archBullets, manualRaw);
+      this.renderArchTab(panel, archBullets, dirOverview, mechanisms, manualRaw);
     }
   }
 
@@ -560,12 +618,16 @@ class GlobalAiOverviewView extends ItemView {
     );
   }
 
-  renderDocsTab(panel, docs, scripts) {
+  renderDocsTab(panel, docs, intructionDocs, herdrItems, sandboxItems, scripts) {
     const grid = panel.createDiv({ cls: 'gaio-config-grid' });
 
-    const makeListCard = (title, rows, cols) => {
+    const makeTableCard = (title, rows, cols, codeCols = [0]) => {
       const card = grid.createDiv({ cls: 'gaio-section-card' });
       card.createEl('h3', { text: title });
+      if (rows.length === 0) {
+        card.createDiv({ cls: 'gaio-empty-inline', text: '（目前無資料）' });
+        return;
+      }
       const table = card.createEl('table', { cls: 'gaio-table' });
       const thead = table.createEl('thead');
       const htr = thead.createEl('tr');
@@ -573,32 +635,86 @@ class GlobalAiOverviewView extends ItemView {
       const tbody = table.createEl('tbody');
       for (const vals of rows) {
         const tr = tbody.createEl('tr');
-        tr.createEl('td').createEl('code', { text: vals[0] });
-        tr.createEl('td', { text: vals[1] });
+        vals.forEach((v, idx) => {
+          const td = tr.createEl('td');
+          if (codeCols.includes(idx)) {
+            td.createEl('code', { text: v });
+          } else {
+            td.setText(v);
+          }
+        });
       }
     };
 
-    makeListCard(
+    makeTableCard(
       '共用規範與文件（~/.agents/docs/）',
       docs.map((d) => [d.name, d.purpose]),
       ['文件', '用途']
     );
-    makeListCard(
+    makeTableCard(
+      '流程與說明文件（~/.agents/intruction/）',
+      intructionDocs.map((d) => [d.name, d.kind, d.desc]),
+      ['檔案', '類型', '說明']
+    );
+    makeTableCard(
+      'Herdr 範本與客製化（~/.agents/herdr/）',
+      herdrItems.map((h) => [h.category, h.name, h.target, h.desc]),
+      ['類別', '項目', '部署位置', '說明'],
+      [1, 2]
+    );
+    makeTableCard(
+      '專案隔離沙盒範本（~/.agents/sandbox-template/）',
+      sandboxItems.map((s) => [s.name, s.desc]),
+      ['檔案', '用途']
+    );
+    makeTableCard(
       '自動化腳本（~/.agents/scripts/）',
       scripts.map((s) => [s.name, s.desc]),
       ['腳本', '說明']
     );
   }
 
-  renderArchTab(panel, archBullets, manualRaw) {
-    const card1 = panel.createDiv({ cls: 'gaio-section-card' });
-    card1.createEl('h3', { text: '整體架構與同步機制' });
+  renderArchTab(panel, archBullets, dirOverview, mechanisms, manualRaw) {
+    const stack = panel.createDiv({ cls: 'gaio-config-grid' });
+
+    if (mechanisms.length > 0) {
+      const mechSection = stack.createDiv({ cls: 'gaio-section-card' });
+      mechSection.createEl('h3', { text: '核心安全、審查與自動化機制' });
+      const mechGrid = mechSection.createDiv({ cls: 'gaio-mech-grid' });
+      for (const m of mechanisms) {
+        const item = mechGrid.createDiv({ cls: 'gaio-mech-card' });
+        item.createDiv({ cls: 'gaio-mech-title', text: m.name.replace(/`/g, '') });
+        item.createDiv({ cls: 'gaio-mech-trigger', text: `觸發：${m.trigger.replace(/`/g, '')}` });
+        item.createDiv({ cls: 'gaio-mech-detail', text: m.detail.replace(/`/g, '') });
+      }
+    }
+
+    if (dirOverview.length > 0) {
+      const dirSection = stack.createDiv({ cls: 'gaio-section-card' });
+      dirSection.createEl('h3', { text: '~/.agents/ 目錄全貌與責任分工' });
+      const table = dirSection.createEl('table', { cls: 'gaio-table' });
+      const thead = table.createEl('thead');
+      const htr = thead.createEl('tr');
+      for (const c of ['目錄 / 檔案', '責任與用途', '部署 / 使用方式']) {
+        htr.createEl('th', { text: c });
+      }
+      const tbody = table.createEl('tbody');
+      for (const d of dirOverview) {
+        const tr = tbody.createEl('tr');
+        tr.createEl('td').createEl('code', { text: d.path.replace(/`/g, '') });
+        tr.createEl('td', { text: d.role.replace(/`/g, '') });
+        tr.createEl('td', { text: d.deploy.replace(/`/g, '') });
+      }
+    }
+
+    const card1 = stack.createDiv({ cls: 'gaio-section-card' });
+    card1.createEl('h3', { text: '整體架構與同步原則' });
     const ul = card1.createEl('ul', { cls: 'gaio-list' });
     for (const b of archBullets) {
       ul.createEl('li', { text: b.replace(/\*\*/g, '').replace(/`/g, '') });
     }
 
-    const card2 = panel.createDiv({ cls: 'gaio-section-card' });
+    const card2 = stack.createDiv({ cls: 'gaio-section-card' });
     card2.createEl('h3', { text: '人工備註（同步時保留）' });
     const note = card2.createEl('pre', { cls: 'gaio-note-box' });
     note.setText(manualRaw || '（目前尚無人工備註）');
